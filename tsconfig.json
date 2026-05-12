@@ -18,8 +18,11 @@
         "name": "next"
       }
     ],
+    "noUncheckedIndexedAccess": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/content/*": ["./content/*"],
+      "@/data/*": ["./data/*"]
     }
   },
   "include": [

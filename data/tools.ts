@@ -379,7 +379,7 @@ Pricing is custom and quote-based across four tiers (Agent, Team, Broker, Enterp
 Add-on tiers layer in social media lead generation (Pro + Leads, from $479/month) and AI-powered geo-farming with predictive analytics to identify likely sellers in a target area (Pro + Farming, from $599/month). Team plans cover groups of 5, 10, or 25 users at flat rates ($399, $699, $1,199/month).
 
 There is no free trial or free tier. Pricing is transparent and published, which sets Top Producer apart from competitors that require a demo call for quotes. The platform integrates with Google, Microsoft, and Apple calendars, and captures leads from hundreds of sources via MLS and social channels.`,
-    logo_url: "/images/tools/top-producer/logo.svg",
+    logo_url: "/images/tools/top-producer/logo.png",
     website_url: "https://topproducer.com",
     affiliate_slug: "top-producer",
     category_ids: ["productivity", "research-analysis"],
@@ -511,7 +511,7 @@ There is no free trial or free tier. Pricing is transparent and published, which
 The free tier is permanently available with access to core tools — no time limit. The Plus tier ($8.33–$12.99/user/month) adds unlimited generations, Studio Mode for editing AI output, and early feature access via MagicSchool Labs. Enterprise pricing (custom, contact sales) unlocks SIS/LMS integrations with Clever, ClassLink, Canvas, and Schoology, SSO, curriculum alignment tools, custom data privacy agreements, and dedicated professional development.
 
 MagicSchool is FERPA, COPPA, SOC 2, and GDPR compliant, and carries Common Sense Privacy certification. Built-in safeguards prevent PII leaks in student-facing tools. It exports directly to Google Docs, Slides, Google Classroom, and Microsoft Office.`,
-    logo_url: "/images/tools/magicschool/logo.svg",
+    logo_url: "/images/tools/magicschool/logo.png",
     website_url: "https://www.magicschool.ai",
     affiliate_slug: "magicschool",
     category_ids: ["writing-assistant", "productivity"],
@@ -628,7 +628,7 @@ MagicSchool is FERPA, COPPA, SOC 2, and GDPR compliant, and carries Common Sense
 Key capabilities include AI-generated presentations, quiz creation with answer keys, lesson plan generation, personalised student feedback (Glow & Grow, Next Steps), batch feedback across multiple assignments, reading level conversion, and the Inspect Writing tool which analyses student writing process via video. Brisk Next surfaces instructional material recommendations aligned to what teachers are working on.
 
 The free tier (Educator Free) provides unlimited access to 20+ AI tools with no time limit. Paid tiers (Premium and Intelligence) target schools and districts with custom pricing, adding 35+ tools, turbo language models, admin dashboards, custom data privacy agreements, curriculum intelligence, and pacing/scope alignment. Brisk is FERPA, COPPA, SOC 2, ESSA, and GDPR compliant.`,
-    logo_url: "/images/tools/brisk-teaching/logo.svg",
+    logo_url: "/images/tools/brisk-teaching/logo.webp",
     website_url: "https://www.briskteaching.com",
     affiliate_slug: "brisk-teaching",
     category_ids: ["writing-assistant", "productivity"],

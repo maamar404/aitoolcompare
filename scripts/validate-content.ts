@@ -272,6 +272,9 @@ const SCHEMA_BY_DIR: Record<string, ZodType> = {
   blog: blogPostFrontmatterSchema,
 };
 
+// Directories that contain free-form MDX with no required frontmatter schema.
+const SKIP_DIRS = new Set(["pages"]);
+
 function walkMdx(dir: string): string[] {
   if (!fs.existsSync(dir)) return [];
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -292,6 +295,8 @@ for (const filePath of mdxFiles) {
   const schema = SCHEMA_BY_DIR[topDir];
 
   if (!schema) {
+    // Free-form directories (e.g. pages/) have no frontmatter schema — skip silently.
+    if (SKIP_DIRS.has(topDir)) continue;
     check(`MDX ${rel} — unknown content directory "${topDir}"`, () => {
       throw new ZodError([
         {

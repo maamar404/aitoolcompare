@@ -10,5 +10,5 @@ export function createSupabaseServerClient() {
   });
 }
 
-// Named export used throughout the codebase in Server Actions and Route Handlers
-export const supabaseServer = createSupabaseServerClient();
+// Convenience alias — call this inside Server Actions / Route Handlers, not at module level
+export const supabaseServer = () => createSupabaseServerClient();

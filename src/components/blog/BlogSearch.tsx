@@ -1,15 +1,43 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import Link from "next/link";
 import type Fuse from "fuse.js";
 import type { SearchIndexEntry } from "@/types";
 
+const DEBOUNCE_MS = 150;
+
 export function BlogSearch() {
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [results, setResults] = useState<SearchIndexEntry[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
   const fuseRef = useRef<Fuse<SearchIndexEntry> | null>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Debounce: update debouncedQuery 150ms after the user stops typing
+  useEffect(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
+      setDebouncedQuery(query);
+    }, DEBOUNCE_MS);
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, [query]);
+
+  // Run search whenever debouncedQuery changes
+  useEffect(() => {
+    if (!debouncedQuery.trim() || !fuseRef.current) {
+      setResults([]);
+      return;
+    }
+    const matches: SearchIndexEntry[] = fuseRef.current
+      .search(debouncedQuery.trim())
+      .slice(0, 8)
+      .map((r) => r.item);
+    setResults(matches);
+  }, [debouncedQuery]);
 
   const loadIndex = useCallback(async () => {
     if (isLoaded) return;
@@ -45,23 +73,10 @@ export function BlogSearch() {
   }, [isLoaded]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const value = e.target.value;
-    setQuery(value);
-
-    if (!value.trim() || !fuseRef.current) {
-      setResults([]);
-      return;
-    }
-
-    const matches: SearchIndexEntry[] = fuseRef.current
-      .search(value.trim())
-      .slice(0, 8)
-      .map((r) => r.item);
-
-    setResults(matches);
+    setQuery(e.target.value);
   }
 
-  const showResults = query.trim().length > 0 && isLoaded;
+  const showResults = debouncedQuery.trim().length > 0 && isLoaded;
 
   return (
     <div className="relative">
@@ -109,7 +124,7 @@ export function BlogSearch() {
         >
           {results.length === 0 ? (
             <p className="px-4 py-3 text-sm text-text-muted">
-              No posts match &ldquo;{query}&rdquo;.
+              No matches. Try broader keywords.
             </p>
           ) : (
             <ul>
@@ -117,7 +132,7 @@ export function BlogSearch() {
                 <li key={entry.slug} role="option" aria-selected="false">
                   <Link
                     href={`/blog/${entry.slug}`}
-                    className="flex flex-col gap-0.5 px-4 py-3 transition-colors duration-150 hover:bg-bg-subtle focus-visible:bg-bg-subtle focus-visible:outline-none"
+                    className="flex flex-col gap-1 px-4 py-3 transition-colors duration-150 hover:bg-bg-subtle focus-visible:bg-bg-subtle focus-visible:outline-none"
                     onClick={() => {
                       setQuery("");
                       setResults([]);
@@ -128,6 +143,9 @@ export function BlogSearch() {
                     </span>
                     <span className="text-xs text-text-muted line-clamp-1">
                       {entry.excerpt}
+                    </span>
+                    <span className="text-xs text-text-subtle">
+                      {entry.reading_time}
                     </span>
                   </Link>
                 </li>

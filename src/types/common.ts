@@ -11,4 +11,5 @@ export type SearchIndexEntry = {
   excerpt: string;
   tags: string[];
   date: string;
+  reading_time: string;
 };

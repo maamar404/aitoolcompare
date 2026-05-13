@@ -7,6 +7,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import readingTime from "reading-time";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
 const OUTPUT_PATH = path.join(process.cwd(), "public", "blog-search-index.json");
@@ -17,6 +18,7 @@ type SearchEntry = {
   excerpt: string;
   tags: string[];
   date: string;
+  reading_time: string;
 };
 
 function buildIndex(): SearchEntry[] {
@@ -27,7 +29,7 @@ function buildIndex(): SearchEntry[] {
 
   for (const file of files) {
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf-8");
-    const { data } = matter(raw);
+    const { data, content } = matter(raw);
 
     // Skip non-blog or invalid entries
     if (data.type !== "blog" || !data.slug || !data.title) continue;
@@ -38,6 +40,7 @@ function buildIndex(): SearchEntry[] {
       excerpt: (data.excerpt as string | undefined) ?? "",
       tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
       date: (data.published_at as string | undefined) ?? "",
+      reading_time: readingTime(content).text,
     });
   }
 

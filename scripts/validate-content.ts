@@ -117,8 +117,8 @@ const toolSchema = z.object({
   best_for: z.array(z.string().min(1)).min(1),
   not_for: z.array(z.string().min(1)).min(1),
   verdict_short: z.string().min(1),
-  last_reviewed_at: z.string().date(),
-  last_data_updated_at: z.string().date(),
+  last_reviewed_at: z.iso.date(),
+  last_data_updated_at: z.iso.date(),
   is_published: z.boolean(),
   affiliate_program_status: z.enum(["active", "pending", "none"]),
 });
@@ -248,6 +248,68 @@ check("tools — primary_profession_ids reference valid professions", () => {
     });
   });
 });
+
+// ── MDX frontmatter validation ───────────────────────────────────────────────
+
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+import {
+  reviewFrontmatterSchema,
+  comparisonFrontmatterSchema,
+  pillarFrontmatterSchema,
+  blogPostFrontmatterSchema,
+} from "../src/lib/schemas";
+import type { ZodType } from "zod";
+
+const CONTENT_ROOT = path.join(process.cwd(), "content");
+
+// Map top-level content directories to their Zod schemas.
+const SCHEMA_BY_DIR: Record<string, ZodType> = {
+  reviews: reviewFrontmatterSchema,
+  comparisons: comparisonFrontmatterSchema,
+  pillars: pillarFrontmatterSchema,
+  blog: blogPostFrontmatterSchema,
+};
+
+function walkMdx(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  return entries.flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return walkMdx(full);
+    if (entry.isFile() && entry.name.endsWith(".mdx")) return [full];
+    return [];
+  });
+}
+
+const mdxFiles = walkMdx(CONTENT_ROOT);
+
+for (const filePath of mdxFiles) {
+  // Derive the top-level directory name relative to CONTENT_ROOT.
+  const rel = path.relative(CONTENT_ROOT, filePath);
+  const topDir = rel.split(path.sep)[0] ?? "";
+  const schema = SCHEMA_BY_DIR[topDir];
+
+  if (!schema) {
+    check(`MDX ${rel} — unknown content directory "${topDir}"`, () => {
+      throw new ZodError([
+        {
+          code: "custom",
+          path: [],
+          message: `No schema registered for content directory "${topDir}". Expected one of: ${Object.keys(SCHEMA_BY_DIR).join(", ")}`,
+        },
+      ]);
+    });
+    continue;
+  }
+
+  check(`MDX ${rel} — frontmatter valid`, () => {
+    const raw = fs.readFileSync(filePath, "utf-8");
+    const { data } = matter(raw);
+    schema.parse(data);
+  });
+}
 
 // ── Summary ──────────────────────────────────────────────────────────────────
 

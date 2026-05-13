@@ -216,6 +216,38 @@ export function buildBreadcrumbSchema(
   };
 }
 
+// ── CollectionPage (pillar) ───────────────────────────────────────────────────
+
+export function buildCollectionPageSchema({
+  name,
+  description,
+  url,
+  items,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  items: { name: string; url: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description,
+    url: absoluteUrl(url),
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    hasPart: items.map((item) => ({
+      "@type": "WebPage",
+      name: item.name,
+      url: absoluteUrl(item.url),
+    })),
+  };
+}
+
 // ── Metadata helpers ──────────────────────────────────────────────────────────
 
 export function buildCanonicalUrl(path: string): string {

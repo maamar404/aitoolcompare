@@ -23,6 +23,12 @@ export function getToolsByCategory(categorySlug: string): Tool[] {
   );
 }
 
+export function getToolsByTask(taskSlug: string): Tool[] {
+  return tools.filter(
+    (t) => t.is_published && t.task_ids.includes(taskSlug),
+  );
+}
+
 export function getAlternatives(slug: string, count = 3): Tool[] {
   const source = tools.find((t) => t.slug === slug);
   if (!source) throw new Error(`Tool not found: "${slug}"`);

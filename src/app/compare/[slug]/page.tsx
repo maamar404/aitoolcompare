@@ -14,6 +14,7 @@ import { DualCta } from "@/components/content/DualCta";
 import { AffiliateCTA } from "@/components/content/AffiliateCTA";
 import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
 import { AlternativesGrid } from "@/components/content/AlternativesGrid";
+import { FaqList } from "@/components/content/FaqList";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqSchema } from "@/components/seo/FaqSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -83,14 +84,16 @@ export default async function ComparisonPage({
 }) {
   const { slug } = await params;
 
-  let frontmatter, content;
+  let frontmatter!: import("@/types").ComparisonFrontmatter;
+  let content!: string;
   try {
     ({ frontmatter, content } = getMdxBySlug("comparisons", slug));
   } catch {
     notFound();
   }
 
-  let toolA, toolB;
+  let toolA!: import("@/types").Tool;
+  let toolB!: import("@/types").Tool;
   try {
     toolA = getToolBySlug(frontmatter.tool_a_slug);
     toolB = getToolBySlug(frontmatter.tool_b_slug);
@@ -112,6 +115,11 @@ export default async function ComparisonPage({
     { label: "Compare", href: "/compare" },
     { label: `${toolA.name} vs ${toolB.name}`, href: `/compare/${slug}` },
   ];
+
+  const FaqListBound = () => <FaqList faqs={frontmatter.faqs} />;
+  const SpecGridBound = () => (
+    <SpecGrid toolA={frontmatter.tool_a_slug} toolB={frontmatter.tool_b_slug} />
+  );
 
   // Pre-wired PickWhen blocks so MDX authors write <PickWhenA /> / <PickWhenB />
   // without needing to pass array props inline (array JSX props don't reliably
@@ -136,13 +144,14 @@ export default async function ComparisonPage({
     ...mdxComponents,
     ComparisonHero,
     VerdictTable,
-    SpecGrid,
+    SpecGrid: SpecGridBound,
     PickWhenA,
     PickWhenB,
     DualCta,
     AffiliateCTA,
     AffiliateDisclosure,
     AlternativesGrid,
+    FaqList: FaqListBound,
   };
 
   return (

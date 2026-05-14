@@ -186,20 +186,6 @@ export function ToolColumn({ tool }: { tool: Tool }) {
   );
 }
 
-// ── SpecRow ───────────────────────────────────────────────────────────────────
-
-function SpecRow({ label, a, b }: RowData) {
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] divide-x divide-border border-t border-border">
-      <div className="col-span-2 border-b border-border bg-bg-subtle px-4 py-2 text-xs font-semibold uppercase tracking-widest text-text-subtle md:hidden">
-        {label}
-      </div>
-      <div className="px-4 py-3 text-sm text-text-muted">{a}</div>
-      <div className="px-4 py-3 text-sm text-text-muted">{b}</div>
-    </div>
-  );
-}
-
 // ── SideBySideDisplay ─────────────────────────────────────────────────────────
 
 export function SideBySideDisplay({ toolA, toolB }: Props) {
@@ -227,47 +213,46 @@ export function SideBySideDisplay({ toolA, toolB }: Props) {
           Side-by-side specs
         </h2>
 
+        {/* Single table used at all breakpoints.
+            cols: [label 28%] [tool A 36%] [tool B 36%]
+            On mobile the label column is narrower but always present so
+            A and B values stay aligned without horizontal overflow. */}
         <div className="overflow-hidden rounded-xl border border-border">
-          {/* Column headers */}
-          <div className="grid grid-cols-2 divide-x divide-border border-b border-border bg-bg-subtle">
-            <div className="flex items-center gap-2 px-4 py-3">
-              <Image src={toolA.logo_url} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
-              <span className="text-sm font-semibold text-text truncate">{toolA.name}</span>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-3">
-              <Image src={toolB.logo_url} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
-              <span className="text-sm font-semibold text-text truncate">{toolB.name}</span>
-            </div>
-          </div>
-
-          {/* Row labels shown in sidebar on md+ */}
-          <div className="hidden md:block">
-            <table className="w-full border-collapse text-sm">
-              <thead className="sr-only">
-                <tr>
-                  <th>{toolA.name}</th>
-                  <th>{toolB.name}</th>
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-border bg-bg-subtle">
+                {/* Empty label header cell */}
+                <th className="w-[28%] border-r border-border px-3 py-3 md:px-4" />
+                <th className="w-[36%] border-r border-border px-3 py-3 text-left md:px-4">
+                  <div className="flex items-center gap-2">
+                    <Image src={toolA.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+                    <span className="truncate text-sm font-semibold text-text">{toolA.name}</span>
+                  </div>
+                </th>
+                <th className="w-[36%] px-3 py-3 text-left md:px-4">
+                  <div className="flex items-center gap-2">
+                    <Image src={toolB.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+                    <span className="truncate text-sm font-semibold text-text">{toolB.name}</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label} className="border-t border-border">
+                  <td className="border-r border-border bg-bg-subtle px-3 py-3 text-xs font-semibold uppercase leading-tight tracking-widest text-text-subtle md:px-4">
+                    {row.label}
+                  </td>
+                  <td className="border-r border-border px-3 py-3 text-sm text-text-muted md:px-4">
+                    {row.a}
+                  </td>
+                  <td className="px-3 py-3 text-sm text-text-muted md:px-4">
+                    {row.b}
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.label} className="border-t border-border">
-                    <td className="hidden w-40 shrink-0 border-r border-border bg-bg-subtle px-4 py-3 text-xs font-semibold uppercase tracking-widest text-text-subtle md:table-cell">
-                      {row.label}
-                    </td>
-                    <td className="border-r border-border px-4 py-3 text-text-muted">{row.a}</td>
-                    <td className="px-4 py-3 text-text-muted">{row.b}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="md:hidden">
-            {rows.map((row) => (
-              <SpecRow key={row.label} {...row} />
-            ))}
-          </div>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </div>

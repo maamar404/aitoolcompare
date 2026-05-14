@@ -4,9 +4,10 @@ import Link from "next/link";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { mainNav } from "@/config/nav";
-import { siteConfig } from "@/config/site";
 
-export function MobileNav() {
+type Props = { siteName: string };
+
+export function MobileNav({ siteName }: Props) {
   return (
     <Sheet>
       <SheetTrigger
@@ -18,7 +19,7 @@ export function MobileNav() {
       <SheetContent side="left" className="bg-bg w-72 p-0">
         <SheetHeader className="border-b border-border px-6 py-4">
           <SheetTitle className="text-left text-base font-semibold text-text">
-            {siteConfig.name}
+            {siteName}
           </SheetTitle>
         </SheetHeader>
         <nav aria-label="Mobile navigation">

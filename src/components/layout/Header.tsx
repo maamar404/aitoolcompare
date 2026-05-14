@@ -34,7 +34,7 @@ export function Header() {
           </nav>
 
           {/* Mobile nav trigger */}
-          <MobileNav />
+          <MobileNav siteName={siteConfig.name} />
         </div>
       </Container>
     </header>

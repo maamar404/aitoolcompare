@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { supabaseServer } from "@/lib/supabase/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import type { ContactFormState } from "./types";
 
 const contactSchema = z.object({
   name: z.string().min(1, "Name is required").max(100),
@@ -11,11 +12,6 @@ const contactSchema = z.object({
   subject: z.string().max(200).optional(),
   message: z.string().min(10, "Message must be at least 10 characters").max(5000),
 });
-
-export type ContactFormState =
-  | { status: "idle" }
-  | { status: "success" }
-  | { status: "error"; errors: Partial<Record<keyof z.infer<typeof contactSchema>, string>> & { form?: string } };
 
 const LIMIT = 3;
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour

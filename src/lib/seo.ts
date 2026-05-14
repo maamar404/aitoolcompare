@@ -7,6 +7,13 @@ import type {
   FaqItem,
 } from "@/types";
 
+type BlogPostSummary = {
+  slug: string;
+  title: string;
+  datePublished: string;
+  author: string;
+};
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function absoluteUrl(path: string): string {
@@ -78,7 +85,7 @@ export function buildReviewSchema(tool: Tool, review: ReviewFrontmatter) {
       ratingValue: review.rating,
       bestRating: 5,
       worstRating: 1,
-      ratingCount: 1,
+      reviewCount: 1,
     },
   };
 
@@ -123,6 +130,9 @@ export function buildComparisonSchema(
   comparison: ComparisonFrontmatter,
 ) {
   const pageUrl = absoluteUrl(`/compare/${comparison.slug}`);
+  const ogImage = absoluteUrl(
+    `/api/og?title=${encodeURIComponent(comparison.title)}&type=comparison`,
+  );
 
   return {
     "@context": "https://schema.org",
@@ -130,6 +140,7 @@ export function buildComparisonSchema(
     headline: comparison.title,
     description: comparison.description,
     url: pageUrl,
+    image: [ogImage],
     datePublished: comparison.published_at,
     dateModified: comparison.last_data_updated_at,
     author: {
@@ -161,6 +172,9 @@ export function buildComparisonSchema(
 
 export function buildArticleSchema(post: BlogFrontmatter) {
   const pageUrl = absoluteUrl(`/blog/${post.slug}`);
+  const ogImage = absoluteUrl(
+    `/api/og?title=${encodeURIComponent(post.title)}&type=blog`,
+  );
 
   return {
     "@context": "https://schema.org",
@@ -168,6 +182,7 @@ export function buildArticleSchema(post: BlogFrontmatter) {
     headline: post.title,
     description: post.description,
     url: pageUrl,
+    image: [ogImage],
     datePublished: post.published_at,
     dateModified: post.updated_at,
     author: {
@@ -179,6 +194,34 @@ export function buildArticleSchema(post: BlogFrontmatter) {
       name: siteConfig.name,
       url: siteConfig.url,
     },
+  };
+}
+
+// ── Blog index ────────────────────────────────────────────────────────────────
+
+export function buildBlogIndexSchema(posts: BlogPostSummary[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `Blog — ${siteConfig.name}`,
+    url: absoluteUrl("/blog"),
+    description:
+      "Industry analysis, deep dives, and honest opinions on AI tools for therapists, real estate agents, and teachers.",
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: absoluteUrl(`/blog/${p.slug}`),
+      datePublished: p.datePublished,
+      author: {
+        "@type": "Person",
+        name: p.author,
+      },
+    })),
   };
 }
 

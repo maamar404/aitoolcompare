@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { getAllMdx } from "@/lib/mdx";
-import { buildCanonicalUrl, buildOgImageUrl } from "@/lib/seo";
+import { buildCanonicalUrl, buildOgImageUrl, buildBlogIndexSchema } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/layout/Container";
 import { BlogList } from "@/components/blog/BlogList";
 import { BlogSearch } from "@/components/blog/BlogSearch";
@@ -63,8 +64,19 @@ export default function BlogIndexPage() {
     { label: "Blog", href: "/blog" },
   ];
 
+  const blogSchema = buildBlogIndexSchema(
+    posts.map((p) => ({
+      slug: p.slug,
+      title: p.frontmatter.title,
+      datePublished: p.frontmatter.published_at,
+      author: p.frontmatter.author,
+    })),
+  );
+
   return (
     <>
+      <JsonLd schema={blogSchema} />
+
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <div className="border-b border-border bg-bg-subtle">
         <Container className="py-12 md:py-16">

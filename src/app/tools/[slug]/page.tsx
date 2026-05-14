@@ -123,7 +123,7 @@ export default async function ToolProfilePage({
       ratingValue: tool.rating,
       bestRating: 5,
       worstRating: 1,
-      ratingCount: 1,
+      reviewCount: 1,
     },
     ...(tool.starting_price_usd !== null && {
       offers: {

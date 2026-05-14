@@ -138,6 +138,11 @@ export default async function ReviewPage({
       {/* Breadcrumbs (includes BreadcrumbList JSON-LD) */}
       <Breadcrumbs items={breadcrumbs} />
 
+      {/* Above-the-fold affiliate disclosure — FTC requirement */}
+      <div className="mt-3 px-4 sm:px-6 lg:px-8">
+        <AffiliateDisclosure compact />
+      </div>
+
       {/* FAQPage schema — rendered invisibly from frontmatter */}
       {frontmatter.faqs.length > 0 && (
         <FaqSchema faqs={frontmatter.faqs} />

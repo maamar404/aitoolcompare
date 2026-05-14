@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SkipToContent } from "@/components/layout/SkipToContent";
+import { DisclosureBanner } from "@/components/layout/DisclosureBanner";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -56,6 +57,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-bg text-text">
         <SkipToContent />
+        <DisclosureBanner />
         <Header />
         <main id="main" className="flex-1">
           {children}

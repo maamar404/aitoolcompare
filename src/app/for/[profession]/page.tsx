@@ -163,6 +163,10 @@ export default async function PillarPage({
       <div className="border-b border-border bg-bg-subtle">
         <Container className="py-12 md:py-16">
           <Breadcrumbs items={breadcrumbs} />
+          {/* Above-the-fold affiliate disclosure — FTC requirement */}
+          <div className="mt-3">
+            <AffiliateDisclosure compact />
+          </div>
           <div className="mt-6 max-w-2xl">
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">
               Independent AI Tool Reviews

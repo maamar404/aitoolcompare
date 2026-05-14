@@ -16,6 +16,7 @@ import { BestForBox } from "@/components/content/BestForBox";
 import { AffiliateCTA } from "@/components/content/AffiliateCTA";
 import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
 import { AlternativesGrid } from "@/components/content/AlternativesGrid";
+import { FaqList } from "@/components/content/FaqList";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqSchema } from "@/components/seo/FaqSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -116,6 +117,9 @@ export default async function ReviewPage({
     { label: frontmatter.title, href: `/for/${profession}/${slug}` },
   ];
 
+  // Pre-wire FaqList with frontmatter faqs so MDX authors write <FaqList /> without props
+  const FaqListBound = () => <FaqList faqs={frontmatter.faqs} />;
+
   // All MDX components available inside review files
   const components = {
     ...mdxComponents,
@@ -128,6 +132,7 @@ export default async function ReviewPage({
     AffiliateCTA,
     AffiliateDisclosure,
     AlternativesGrid,
+    FaqList: FaqListBound,
   };
 
   return (

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { footerNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 import { Container } from "./Container";
+import { NewsletterSignup } from "./NewsletterSignup";
 
 const footerSections = [
   { title: "Professions", items: footerNav.professions },
@@ -44,8 +45,16 @@ export function Footer() {
           ))}
         </div>
 
+        {/* Newsletter */}
+        <div className="mt-12 border-t border-border pt-10">
+          <div className="max-w-sm">
+            <p className="mb-3 text-sm font-semibold text-text">Stay up to date</p>
+            <NewsletterSignup compact />
+          </div>
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-12 border-t border-border pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 border-t border-border pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-text-subtle">
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>

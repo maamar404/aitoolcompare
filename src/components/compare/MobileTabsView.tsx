@@ -12,11 +12,11 @@ type Props = {
 export function MobileTabsView({ toolA, toolB }: Props) {
   return (
     <Tabs defaultValue="a">
-      <TabsList className="w-full">
-        <TabsTrigger value="a" className="flex-1 truncate">
+      <TabsList className="flex w-full">
+        <TabsTrigger value="a" className="min-w-0 flex-1 truncate">
           {toolA.name}
         </TabsTrigger>
-        <TabsTrigger value="b" className="flex-1 truncate">
+        <TabsTrigger value="b" className="min-w-0 flex-1 truncate">
           {toolB.name}
         </TabsTrigger>
       </TabsList>

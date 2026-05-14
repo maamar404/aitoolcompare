@@ -105,7 +105,7 @@ function buildRows(toolA: Tool, toolB: Tool): RowData[] {
 
 export function ToolColumn({ tool }: { tool: Tool }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 rounded-xl border border-border bg-bg-subtle p-5 md:rounded-none md:border-0 md:bg-transparent md:p-0">
       {/* Header */}
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg p-1">

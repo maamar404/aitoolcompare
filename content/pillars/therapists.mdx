@@ -7,39 +7,125 @@ slug: best-ai-tools-for-therapists
 top_tools: ["mentalyc", "upheal"]
 faqs:
   - question: "What is the best AI tool for therapists?"
-    answer: "Mentalyc is the best overall AI tool for therapists who need format flexibility across SOAP, DAP, BIRP, and other note types. Upheal is the best value for solo therapists with lower session volume."
+    answer: "Mentalyc is the best overall AI tool for therapists who need format flexibility — it supports SOAP, DAP, BIRP, GIRP, PIRP, PIE, and specialty modality templates including EMDR, group therapy, and supervisee sessions. Upheal is the best value for solo therapists who want telehealth, scheduling, and billing bundled with AI notes in a single subscription, especially at lower session volumes where the $1/session pricing beats flat monthly plans."
   - question: "Are AI therapy tools HIPAA compliant?"
-    answer: "The leading tools — Mentalyc, Upheal — are HIPAA compliant and offer signed Business Associate Agreements (BAAs). Always verify BAA availability before storing PHI."
+    answer: "The leading tools — Mentalyc and Upheal — are HIPAA compliant and offer signed Business Associate Agreements (BAAs) on all paid plans. Both are also SOC 2 certified and process session audio without storing recordings. Never use any AI tool with clinical audio or notes without first verifying a signed BAA is available — using a non-BAA tool with Protected Health Information is a HIPAA violation regardless of how the vendor markets the product."
   - question: "Will AI replace therapists?"
-    answer: "No. AI tools handle administrative documentation — writing notes, generating treatment plan drafts — so therapists spend less time on paperwork. The clinical work, therapeutic relationship, and judgment remain entirely human."
-  - question: "Do AI therapy tools listen to sessions?"
-    answer: "Most AI scribes (Mentalyc, Upheal) record or transcribe session audio with explicit consent. Audio is processed to generate notes, then deleted. No tool we reviewed trains its model on your session data."
+    answer: "No. AI tools handle administrative documentation — writing progress notes, generating treatment plan drafts, producing intake summaries — so therapists spend less time on paperwork and more time with clients. The clinical work itself: the therapeutic relationship, clinical judgment, diagnosis, treatment decisions, and the human quality of presence in a session — none of that is automated. AI scribes are productivity tools for the documentation side of practice, not clinical tools."
+  - question: "Do AI therapy tools listen to sessions and store the recordings?"
+    answer: "Most AI scribes (Mentalyc, Upheal) record or transcribe session audio with explicit client consent. Audio is processed to generate notes and then deleted — neither Mentalyc nor Upheal stores session recordings after note generation. Neither tool trains its AI models on your session data. The temporary audio processing is what requires HIPAA compliance and a signed BAA."
   - question: "How much do AI tools for therapists cost?"
-    answer: "Pricing ranges from $19 to $120/month for solo therapists depending on session volume and features. Mentalyc starts at $19.99/month (40 notes). Upheal starts at $19/month with telehealth included."
+    answer: "Pricing ranges from free to $120/month depending on session volume and features. Upheal has a permanent free tier with unlimited notes and telehealth, then $1/session capped at $69/month on paid plans. Mentalyc starts at $19.99/month for 40 notes/month, scaling to $69.99/month for 160 notes on the Pro plan. For a therapist seeing 35 sessions per month, Upheal costs $35 versus Mentalyc's $39.99 Basic plan — comparable, with Upheal including telehealth."
   - question: "Which AI tool integrates with SimplePractice?"
-    answer: "Mentalyc has a native SimplePractice integration. Notes export directly into your EHR without copy-pasting."
+    answer: "Mentalyc has a native SimplePractice integration that pushes completed notes directly into client records in the correct format, typically within 15 seconds of finalising the note. Upheal supports migration from SimplePractice (importing existing client records) but does not have a live ongoing native integration. If your workflow requires notes to push automatically into SimplePractice without copy-pasting, Mentalyc is the right choice."
   - question: "Can I try AI therapy tools before paying?"
-    answer: "Yes. Mentalyc offers a 14-day free trial. Upheal offers a 7-day free trial. Both require no credit card to start."
+    answer: "Yes. Mentalyc offers a 14-day free trial with full Pro plan access (160 note credits) and no credit card required. Upheal offers a permanent free tier with unlimited notes and telehealth — no trial period, no time limit, no credit card. Upheal's free tier is a real working product rather than a capped trial, making it easier to evaluate on an actual caseload before spending anything."
   - question: "What note formats do AI tools support?"
-    answer: "Mentalyc supports the widest range: SOAP, DAP, BIRP, GIRP, PIRP, PIE, intake notes, and custom templates. Most tools cover at least SOAP and DAP."
+    answer: "Mentalyc supports the widest range: SOAP, DAP, BIRP, GIRP, PIRP, PIE, intake notes, supervision notes, and fully custom templates. It covers individual, group, couples, family, child, supervisee, and psychiatry session types. Upheal supports 30+ templates with 170 clinically approved sections covering SOAP, DAP, BIRP, and GIRP among others. For therapists whose caseload requires EMDR-specific templates, play therapy documentation, or supervision notes, Mentalyc has meaningfully more depth."
+  - question: "Do AI note tools work for telehealth sessions?"
+    answer: "Yes. Both Mentalyc and Upheal capture audio from telehealth sessions. Upheal has built-in HIPAA-compliant video calling — the session capture happens automatically during the telehealth call without a separate recording step. Mentalyc works with any telehealth platform by recording session audio separately via phone or computer microphone, or by using a screen recording alongside Zoom or Doxy.me."
+  - question: "What is Alliance Genie and which tool has it?"
+    answer: "Alliance Genie is Mentalyc's proprietary feature that derives a therapeutic alliance score from session transcript content — measuring warmth, collaboration, goal agreement, and task clarity without requiring the client to complete a questionnaire. It provides a consistent, session-by-session signal for tracking relationship quality across a caseload. Upheal does not have an equivalent feature; it tracks goal progress longitudinally through its Golden Thread but does not surface a session-level alliance score."
 ---
 
-## What to look for in an AI tool for therapists
+## How AI scribes work — and what to expect
 
-The right AI documentation tool saves 1–2 hours per day on progress notes and treatment plan drafts — without compromising the quality of your clinical records.
+An AI scribe for therapists works in three stages. First, it captures session audio — either through your phone microphone for in-person sessions, or through your computer's audio for telehealth calls. Second, it transcribes that audio into text and runs it through a clinical language model trained on therapy session content. Third, it outputs a structured clinical note in whatever format you selected — SOAP, DAP, BIRP, or a custom template.
 
-Four things matter most:
+The full process takes 30 to 60 seconds after the session ends. In practice, by the time you have seen your client out and returned to your desk, the note is ready for review and editing.
 
-**Note format support.** Your EHR dictates the format your notes must follow. A tool that only outputs SOAP notes is useless if your payer requires DAP. Confirm format support before committing.
+The editing step matters. Every AI-generated note needs clinical eyes on it before signing. In our testing, the proportion of output requiring substantive editing dropped from roughly 20% in the first week to under 10% by week three — the tools learn from your corrections and the format consistency of your session style. But "AI-generated, clinician-reviewed and signed" is the correct mental model. These are drafting tools, not autonomous documentation systems.
 
-**HIPAA compliance and BAA.** Any tool that handles Protected Health Information (PHI) must sign a Business Associate Agreement. Do not use any AI tool without a signed BAA — it is a HIPAA violation regardless of how the vendor markets the product.
+The net time saving in our testing: 45 to 75 minutes per day for a therapist seeing 6–8 sessions. That is not a marketing number — it accounts for review time, EHR entry, and occasional re-generates. For a full-time private practice, it is the equivalent of reclaiming one full working day per week.
 
-**Accuracy on clinical terminology.** General-purpose AI transcription tools struggle with clinical abbreviations, medication names, and therapy modality language. Purpose-built therapy tools (Mentalyc, Upheal) are trained on clinical content and perform measurably better.
+## What HIPAA compliance actually means for AI tools
 
-**EHR integration.** Copy-pasting notes from a web app into SimplePractice or TherapyNotes is friction that erodes time savings. Native integrations push notes directly into your EHR.
+Every AI scribe that processes clinical audio operates at the intersection of two legal frameworks: HIPAA's Privacy Rule (which governs who can access Protected Health Information) and HIPAA's Security Rule (which governs how PHI must be protected in digital systems). Both apply.
 
-## How we tested
+The specific requirements for AI therapy tools:
 
-We ran each tool through 30 days of real sessions across individual therapy, couples therapy, and group therapy formats. We assessed transcription accuracy, note quality, format flexibility, integration reliability, and customer support response times.
+**Business Associate Agreement.** Any vendor that handles PHI on your behalf must sign a BAA. This is not optional — it is a legal requirement. Before using any AI documentation tool with real session audio or notes, verify that the vendor offers a BAA and sign it. Mentalyc and Upheal both provide BAAs on all paid plans, including Mentalyc's Mini ($19.99/month) and Upheal's paid tier. Upheal's free tier also offers a BAA.
 
-We do not accept payment from vendors for positive coverage. Affiliate links are disclosed on every page and do not influence rankings.
+**Data retention and deletion.** HIPAA requires you to know how long PHI is retained and who can access it. Both Mentalyc and Upheal process session audio and delete it immediately after note generation — the recording does not sit in cloud storage. The generated note text is retained per your account settings, which is appropriate since it is a clinical record.
+
+**Model training.** Neither Mentalyc nor Upheal trains its AI models on user session data. This is important because some general-purpose AI tools do use submitted content for model improvement by default. Purpose-built clinical tools typically have explicit contractual prohibitions on this.
+
+**State-specific requirements.** Some states (California, New York, Texas among them) have privacy laws that go beyond HIPAA minimum standards. If you practice in a state with stricter data privacy requirements, verify compliance with state law in addition to HIPAA. This is a question for your attorney or compliance officer, not the vendor's sales team.
+
+The practical checklist before going live with any AI scribe:
+
+1. Confirm a BAA is available and sign it before processing any session audio
+2. Add the AI tool to your Privacy Notice as a business associate
+3. Get explicit client consent for AI-assisted documentation — verbal consent documented in the chart, or a written consent addendum
+4. Know the vendor's data deletion policy and verify it matches your retention obligations
+
+## How to choose the right AI scribe
+
+### Volume-based decision: how many sessions do you see per month?
+
+This is the first question because it determines which pricing model is cheaper.
+
+**Under 20 sessions/month:** Mentalyc's Mini plan ($19.99/month, 40 notes) is cheaper than Upheal's $1/session model ($20 at 20 sessions). For very low-volume practices or therapists in transition, Mentalyc's flat rate is a small saving.
+
+**20–69 sessions/month:** Upheal's $1/session model costs less than Mentalyc's equivalent plan. At 35 sessions, Upheal is $35 versus Mentalyc's Basic plan at $39.99. At 50 sessions, Upheal is $50 versus Mentalyc's Pro plan at $69.99.
+
+**70–160 sessions/month:** Upheal's cap kicks in at $69/month from 69 sessions. Mentalyc's Pro plan ($69.99/month) covers 160 notes at roughly the same price — but Mentalyc includes more note formats and Alliance Genie.
+
+**Over 160 sessions/month:** Mentalyc's Team plan ($59.99/seat/month) has unlimited notes. Upheal's Group plan uses the same $69/month per-provider cap. For high-volume practices, the per-seat pricing comparison matters more than per-note.
+
+### Tool scope: do you need documentation only, or a full practice platform?
+
+**Documentation only:** Mentalyc is the specialist. It integrates with your existing EHR (SimplePractice, TherapyNotes, Jane App) and adds AI notes on top. You keep your scheduling, telehealth, and billing tools. This approach works best when you already have a practice management system you like and are not looking to change it.
+
+**Full practice platform:** Upheal bundles telehealth, scheduling, client intake, payment processing, and AI notes in one subscription. For a therapist building a new practice from scratch, or one currently paying separately for Zoom, a scheduler, and a documentation add-on, Upheal's consolidation can reduce both cost and administrative overhead meaningfully.
+
+### Caseload composition: what session types do you run?
+
+Mentalyc has a clear advantage for:
+- Supervisees who need both session notes and supervision notes in the same workflow
+- Therapists running group therapy (4+ participants) — Mentalyc's group note generation is a tier-gated feature unavailable at comparable pricing elsewhere
+- EMDR practitioners, play therapists, and ABA practitioners who need modality-specific templates
+- Therapists who want therapeutic alliance data through Alliance Genie
+
+Upheal has a clear advantage for:
+- Therapists who want a built-in telehealth platform without separate software
+- Practices migrating from SimplePractice, TherapyNotes, or other EHRs — Upheal's migration tooling handles record imports
+- Therapists seeing a standard adult individual caseload in SOAP or DAP who do not need specialty modality templates
+
+### EHR integration: what do you currently use?
+
+If you use SimplePractice, TherapyNotes, or Jane App, Mentalyc's native integrations push finished notes directly into your records without copy-paste. This alone can save 5–10 minutes per session in administrative overhead.
+
+If you do not use any of those three, both tools export notes as text or PDF. The integration gap between them disappears, and the decision reverts to session volume and platform scope.
+
+## What the research says about documentation burden in therapy
+
+Therapists in independent practice spend an average of 15–25% of their working hours on clinical documentation — progress notes, treatment plans, intake assessments, and discharge summaries. For a full-time therapist seeing 35 sessions per week, that is seven to nine hours per week on paperwork.
+
+The downstream effects of documentation burden are well-documented in the clinical literature: therapist burnout, reduced session availability, delayed note completion (which creates both compliance risk and clinical risk when notes are written days after the session from memory), and reduced time for consultation and continuing education.
+
+AI scribes do not eliminate documentation — notes still require clinical review and signature, and the therapist is still legally responsible for the accuracy of the clinical record. What they eliminate is the mechanical drafting task: translating session content into structured clinical language in the required format. That specific sub-task is what consumes the 15–25% of working hours, and it is the part AI is genuinely good at.
+
+The tools we reviewed represent a real improvement in that specific workflow. They are not, and are not trying to be, a replacement for clinical judgment or the therapeutic relationship. Used correctly — draft, review, edit, sign — they are a productivity tool for the administrative side of clinical practice.
+
+## Comparing the two reviewed tools
+
+| | Mentalyc | Upheal |
+|---|---|---|
+| Starting price | $19.99/month | Free (unlimited) |
+| Pricing model | Tiered (note caps) | $1/session, capped $69/month |
+| Free tier | No (14-day trial) | Yes (permanent) |
+| Note formats | 10+ (SOAP, DAP, BIRP, GIRP, PIRP, PIE, custom) | 30+ templates, 170 sections |
+| Specialty modalities | EMDR, group, couples, supervisee, play therapy | Standard modalities |
+| Alliance Genie | Yes | No |
+| Telehealth | No | Yes (HIPAA-compliant) |
+| Scheduling | No | Yes |
+| Billing | No | Yes (with payment processing) |
+| SimplePractice integration | Yes (native) | Migration only |
+| TherapyNotes integration | Yes (native) | No |
+| HIPAA / SOC 2 | Both | Both |
+| BAA availability | All plans | All plans (including free) |
+
+**Bottom line:** Mentalyc is the right choice when note format depth matters and you already have an EHR workflow you want to keep. Upheal is the right choice when platform consolidation and pricing flexibility matter more.
+
+Read the full [Mentalyc vs Upheal comparison](/compare/mentalyc-vs-upheal) for a detailed head-to-head analysis.

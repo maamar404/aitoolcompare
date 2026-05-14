@@ -23,7 +23,6 @@ export function DisclosureBanner() {
 
   return (
     <div
-      role="banner"
       className="w-full border-b border-border bg-accent-bg px-4 py-2.5"
     >
       <div className="mx-auto flex max-w-screen-xl items-center justify-between gap-4">

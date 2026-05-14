@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { AffiliateCTA } from "@/components/content/AffiliateCTA";
 
 export function Hero() {
   return (
-    <section className="border-b border-border bg-bg-subtle">
+    <section aria-labelledby="hero-heading" className="border-b border-border bg-bg-subtle">
       <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
         <div className="py-16 md:py-24 lg:py-28">
           <div className="max-w-3xl">
@@ -11,7 +10,7 @@ export function Hero() {
               Independent AI tool reviews
             </p>
             {/* LCP element: text, no image — renders immediately */}
-            <h1 className="text-5xl font-bold leading-[1.1] tracking-tight text-text md:text-6xl">
+            <h1 id="hero-heading" className="text-5xl font-bold leading-[1.1] tracking-tight text-text md:text-6xl">
               Find the right AI tool.{" "}
               <span className="text-accent">Not just the popular one.</span>
             </h1>

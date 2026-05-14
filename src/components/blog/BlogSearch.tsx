@@ -118,7 +118,7 @@ export function BlogSearch() {
       {/* Inline results dropdown */}
       {showResults && (
         <div
-          role="listbox"
+          role="region"
           aria-label="Search results"
           className="absolute z-10 mt-2 w-full overflow-hidden rounded-xl border border-border bg-bg shadow-lg"
         >
@@ -127,9 +127,9 @@ export function BlogSearch() {
               No matches. Try broader keywords.
             </p>
           ) : (
-            <ul>
+            <ul role="list">
               {results.map((entry) => (
-                <li key={entry.slug} role="option" aria-selected="false">
+                <li key={entry.slug}>
                   <Link
                     href={`/blog/${entry.slug}`}
                     className="flex flex-col gap-1 px-4 py-3 transition-colors duration-150 hover:bg-bg-subtle focus-visible:bg-bg-subtle focus-visible:outline-none"

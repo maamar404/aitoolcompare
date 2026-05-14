@@ -1,11 +1,13 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { supabaseServer } from "@/lib/supabase/server";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const contactSchema = z.object({
   name: z.string().min(1, "Name is required").max(100),
-  email: z.string().email("Enter a valid email address"),
+  email: z.email("Enter a valid email address"),
   subject: z.string().max(200).optional(),
   message: z.string().min(10, "Message must be at least 10 characters").max(5000),
 });
@@ -15,10 +17,24 @@ export type ContactFormState =
   | { status: "success" }
   | { status: "error"; errors: Partial<Record<keyof z.infer<typeof contactSchema>, string>> & { form?: string } };
 
+const LIMIT = 3;
+const WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
 export async function submitContact(
   _prev: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
+  const ip = getClientIp(await headers());
+  const rl = checkRateLimit(`contact:${ip}`, LIMIT, WINDOW_MS);
+  if (!rl.allowed) {
+    return {
+      status: "error",
+      errors: {
+        form: `Too many submissions. Please try again in ${Math.ceil(rl.retryAfterSeconds / 60)} minute(s).`,
+      },
+    };
+  }
+
   const raw = {
     name: formData.get("name"),
     email: formData.get("email"),

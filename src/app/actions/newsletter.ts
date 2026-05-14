@@ -1,10 +1,12 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { supabaseServer } from "@/lib/supabase/server";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const emailSchema = z.object({
-  email: z.string().email("Enter a valid email address"),
+  email: z.email("Enter a valid email address"),
 });
 
 export type NewsletterState =
@@ -12,10 +14,22 @@ export type NewsletterState =
   | { status: "success" }
   | { status: "error"; message: string };
 
+const LIMIT = 5;
+const WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
 export async function subscribeNewsletter(
   _prev: NewsletterState,
   formData: FormData,
 ): Promise<NewsletterState> {
+  const ip = getClientIp(await headers());
+  const rl = checkRateLimit(`newsletter:${ip}`, LIMIT, WINDOW_MS);
+  if (!rl.allowed) {
+    return {
+      status: "error",
+      message: `Too many attempts. Please try again in ${Math.ceil(rl.retryAfterSeconds / 60)} minute(s).`,
+    };
+  }
+
   const parsed = emailSchema.safeParse({ email: formData.get("email") });
   if (!parsed.success) {
     return { status: "error", message: parsed.error.issues[0]?.message ?? "Invalid email." };

@@ -59,6 +59,8 @@ export type BlogFrontmatter = {
   updated_at: string;
   tags: string[];
   author: string;
+  cover_image?: string;
+  cover_image_alt?: string;
 };
 
 export type Review = ReviewFrontmatter & { content: string };

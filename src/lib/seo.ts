@@ -175,6 +175,9 @@ export function buildArticleSchema(post: BlogFrontmatter) {
   const ogImage = absoluteUrl(
     `/api/og?title=${encodeURIComponent(post.title)}&type=blog`,
   );
+  const schemaImage = post.cover_image
+    ? [absoluteUrl(post.cover_image), ogImage]
+    : [ogImage];
 
   return {
     "@context": "https://schema.org",
@@ -182,7 +185,7 @@ export function buildArticleSchema(post: BlogFrontmatter) {
     headline: post.title,
     description: post.description,
     url: pageUrl,
-    image: [ogImage],
+    image: schemaImage,
     datePublished: post.published_at,
     dateModified: post.updated_at,
     author: {

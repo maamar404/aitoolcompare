@@ -61,6 +61,8 @@ export const blogPostFrontmatterSchema = z.object({
   updated_at: z.string().date(),
   tags: z.array(z.string().min(1)).min(1),
   author: z.string().min(1),
+  cover_image: z.string().optional(),
+  cover_image_alt: z.string().optional(),
 });
 
 export type ReviewFrontmatterInput = z.input<typeof reviewFrontmatterSchema>;

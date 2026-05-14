@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -42,9 +43,12 @@ export async function generateMetadata({
 
   const { frontmatter } = post;
   const canonical = buildCanonicalUrl(`/blog/${slug}`);
-  const ogImage = buildOgImageUrl(
+  const ogFallback = buildOgImageUrl(
     `/api/og?title=${encodeURIComponent(frontmatter.title)}&type=blog`,
   );
+  const ogImage = frontmatter.cover_image
+    ? buildCanonicalUrl(frontmatter.cover_image)
+    : ogFallback;
 
   return {
     title: frontmatter.title,
@@ -59,7 +63,7 @@ export async function generateMetadata({
       modifiedTime: frontmatter.updated_at,
       authors: [frontmatter.author],
       tags: frontmatter.tags,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: frontmatter.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: frontmatter.cover_image_alt ?? frontmatter.title }],
       siteName: siteConfig.name,
     },
     twitter: {
@@ -175,6 +179,22 @@ export default async function BlogPostPage({
           </div>
         </Container>
       </div>
+
+      {/* ── Cover image ──────────────────────────────────────────────────── */}
+      {frontmatter.cover_image && (
+        <Container className="pt-10">
+          <div className="mx-auto max-w-prose overflow-hidden rounded-xl border border-border">
+            <Image
+              src={frontmatter.cover_image}
+              alt={frontmatter.cover_image_alt ?? frontmatter.title}
+              width={1200}
+              height={630}
+              className="w-full object-cover"
+              priority
+            />
+          </div>
+        </Container>
+      )}
 
       {/* ── Article body ─────────────────────────────────────────────────── */}
       <Container className="py-12 md:py-14">

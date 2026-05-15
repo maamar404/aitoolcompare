@@ -40,13 +40,12 @@ export function ComparisonHero({ toolA, toolB, verdictOneLiner }: Props) {
         <span className="font-semibold text-text">{tool.rating.toFixed(1)}</span>
         <span className="text-text-subtle">/ 5</span>
       </div>
-      {tool.affiliate_slug && (
-        <AffiliateCTA
-          slug={tool.affiliate_slug}
-          label={`Try ${tool.name}`}
-          className="w-full justify-center"
-        />
-      )}
+      <AffiliateCTA
+        slug={tool.affiliate_slug}
+        href={tool.website_url}
+        label={`Try ${tool.name}`}
+        className="w-full justify-center"
+      />
     </div>
   );
 

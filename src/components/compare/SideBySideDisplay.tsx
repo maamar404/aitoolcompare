@@ -183,9 +183,7 @@ export function ToolColumn({ tool }: { tool: Tool }) {
 
       {/* CTAs */}
       <div className="flex flex-col gap-2 pt-1">
-        {tool.affiliate_slug && (
-          <AffiliateCTA slug={tool.affiliate_slug} label={`Try ${tool.name}`} className="w-full justify-center" />
-        )}
+        <AffiliateCTA slug={tool.affiliate_slug} href={tool.website_url} label={`Try ${tool.name}`} className="w-full justify-center" />
         <Link
           href={`/tools/${tool.slug}`}
           className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-bg px-4 py-2.5 text-sm font-semibold text-text transition-colors duration-150 hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"

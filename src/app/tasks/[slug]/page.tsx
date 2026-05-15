@@ -291,12 +291,11 @@ function TaskToolCard({
 
           {/* CTAs */}
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            {tool.affiliate_slug && (
-              <AffiliateCTA
-                slug={tool.affiliate_slug}
-                label={`Try ${tool.name}`}
-              />
-            )}
+            <AffiliateCTA
+              slug={tool.affiliate_slug}
+              href={tool.website_url}
+              label={`Try ${tool.name}`}
+            />
             <Link
               href={`/tools/${tool.slug}`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg px-4 py-2.5 text-sm font-semibold text-text transition-colors duration-150 hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"

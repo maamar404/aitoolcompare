@@ -37,11 +37,9 @@ export function Hero({ toolSlug }: Props) {
 
         <p className="text-sm text-text-muted">{tool.verdict_short}</p>
 
-        {tool.affiliate_slug && (
-          <div className="mt-1">
-            <AffiliateCTA slug={tool.affiliate_slug} label={`Try ${tool.name}`} />
-          </div>
-        )}
+        <div className="mt-1">
+          <AffiliateCTA slug={tool.affiliate_slug} href={tool.website_url} label={`Try ${tool.name}`} />
+        </div>
       </div>
     </div>
   );

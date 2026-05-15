@@ -1,16 +1,23 @@
 type Props = {
-  slug: string;
+  /** Affiliate slug — routes through /go/[slug] and logs the click */
+  slug?: string;
+  /** Direct fallback URL when no affiliate slug is available */
+  href?: string;
   label?: string;
   className?: string;
 };
 
-export function AffiliateCTA({ slug, label, className }: Props) {
-  const text = label ?? "Try it free";
+export function AffiliateCTA({ slug, href, label, className }: Props) {
+  const destination = slug ? `/go/${slug}` : href;
+  if (!destination) return null;
+
+  const isAffiliate = Boolean(slug);
+  const text = label ?? "Visit website";
 
   return (
     <a
-      href={`/go/${slug}`}
-      rel="sponsored noopener nofollow"
+      href={destination}
+      rel={isAffiliate ? "sponsored noopener nofollow" : "noopener noreferrer"}
       target="_blank"
       className={`not-prose inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${className ?? ""}`}
     >

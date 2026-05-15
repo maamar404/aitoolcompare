@@ -460,13 +460,12 @@ function ToolWinnerCard({
         {tool.verdict_short}
       </p>
       <div className="flex items-center gap-2">
-        {tool.affiliate_slug && (
-          <AffiliateCTA
-            slug={tool.affiliate_slug}
-            label={`Try ${tool.name}`}
-            className="flex-1 justify-center text-xs py-2"
-          />
-        )}
+        <AffiliateCTA
+          slug={tool.affiliate_slug}
+          href={tool.website_url}
+          label={`Try ${tool.name}`}
+          className="flex-1 justify-center text-xs py-2"
+        />
         <Link
           href={reviewPath}
           className="flex-1 rounded-lg border border-border bg-bg px-3 py-2 text-center text-xs font-semibold text-text transition-colors duration-150 hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"

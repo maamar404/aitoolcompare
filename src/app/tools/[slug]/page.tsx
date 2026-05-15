@@ -163,12 +163,11 @@ export default async function ToolProfilePage({
               </div>
               <p className="mt-2 text-lg text-text-muted">{tool.tagline}</p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                {tool.affiliate_slug && (
-                  <AffiliateCTA
-                    slug={tool.affiliate_slug}
-                    label={`Try ${tool.name}`}
-                  />
-                )}
+                <AffiliateCTA
+                  slug={tool.affiliate_slug}
+                  href={tool.website_url}
+                  label={`Try ${tool.name}`}
+                />
                 <a
                   href={tool.website_url}
                   rel="noopener noreferrer nofollow"
@@ -358,14 +357,13 @@ export default async function ToolProfilePage({
               <p className="text-base leading-relaxed text-accent-text">
                 {tool.verdict_short}
               </p>
-              {tool.affiliate_slug && (
-                <div className="mt-5">
-                  <AffiliateCTA
-                    slug={tool.affiliate_slug}
-                    label={`Try ${tool.name}`}
-                  />
-                </div>
-              )}
+              <div className="mt-5">
+                <AffiliateCTA
+                  slug={tool.affiliate_slug}
+                  href={tool.website_url}
+                  label={`Try ${tool.name}`}
+                />
+              </div>
             </div>
           </section>
 

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AffiliateCTA } from "@/components/content/AffiliateCTA";
-import { MobileTabsView } from "./MobileTabsView";
 import type { Tool } from "@/types";
 
 type Props = {
@@ -84,7 +83,7 @@ function buildRows(toolA: Tool, toolB: Tool): RowData[] {
       b: yesNo(toolB.is_soc2_compliant),
     },
     {
-      label: "Trains on your data",
+      label: "Trains on data",
       a: yesNo(toolA.trains_on_user_data),
       b: yesNo(toolB.trains_on_user_data),
     },
@@ -101,39 +100,55 @@ function buildRows(toolA: Tool, toolB: Tool): RowData[] {
   ];
 }
 
-// ── ToolColumn — used in both desktop and mobile views ────────────────────────
+// ── ToolCard — full card used on mobile (stacked) and desktop (grid) ──────────
 
 export function ToolColumn({ tool }: { tool: Tool }) {
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-border bg-bg-subtle p-5 md:rounded-none md:border-0 md:bg-transparent md:p-0">
+    <div className="flex flex-col gap-5 rounded-2xl border border-border bg-bg p-5">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg p-1">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle p-1.5">
           <Image
             src={tool.logo_url}
             alt=""
-            width={32}
-            height={32}
-            className="h-auto max-h-8 w-auto max-w-[32px] object-contain"
+            width={36}
+            height={36}
+            className="h-auto max-h-9 w-auto max-w-9 object-contain"
           />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-lg font-semibold text-text">{tool.name}</p>
-          <p className="truncate text-sm text-text-subtle">{tool.tagline}</p>
+          <p className="text-base font-bold text-text leading-tight">{tool.name}</p>
+          <p className="mt-0.5 text-sm text-text-subtle leading-snug line-clamp-2">{tool.tagline}</p>
+        </div>
+      </div>
+
+      {/* Rating */}
+      <div className="flex items-center gap-2">
+        <span className="text-2xl font-bold text-text">{tool.rating}</span>
+        <span className="text-sm text-text-subtle">/ 5</span>
+        <div className="ml-1 flex gap-0.5" aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <svg
+              key={i}
+              className={`h-4 w-4 ${i < Math.round(tool.rating) ? "text-warning" : "text-border-strong"}`}
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.8l-3.8 2 .7-4.3-3.1-3 4.3-.6z" />
+            </svg>
+          ))}
         </div>
       </div>
 
       {/* Verdict */}
-      <p className="rounded-xl border border-border bg-bg-subtle p-4 text-sm leading-relaxed text-text-muted">
+      <p className="rounded-xl border border-border bg-bg-subtle px-4 py-3 text-sm leading-relaxed text-text-muted">
         {tool.verdict_short}
       </p>
 
       {/* Pros */}
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-success">
-          Pros
-        </p>
-        <ul className="space-y-1.5">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-success">Pros</p>
+        <ul className="space-y-2">
           {tool.pros.map((pro) => (
             <li key={pro} className="flex items-start gap-2 text-sm text-text-muted">
               <CheckIcon />
@@ -145,10 +160,8 @@ export function ToolColumn({ tool }: { tool: Tool }) {
 
       {/* Cons */}
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-subtle">
-          Cons
-        </p>
-        <ul className="space-y-1.5">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-subtle">Cons</p>
+        <ul className="space-y-2">
           {tool.cons.map((con) => (
             <li key={con} className="flex items-start gap-2 text-sm text-text-muted">
               <XIcon />
@@ -160,9 +173,7 @@ export function ToolColumn({ tool }: { tool: Tool }) {
 
       {/* Best for */}
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-subtle">
-          Best for
-        </p>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-subtle">Best for</p>
         <ul className="space-y-1 text-sm text-text-muted">
           {tool.best_for.map((item) => (
             <li key={item}>• {item}</li>
@@ -170,8 +181,8 @@ export function ToolColumn({ tool }: { tool: Tool }) {
         </ul>
       </div>
 
-      {/* CTA */}
-      <div className="flex flex-col gap-2 pt-2">
+      {/* CTAs */}
+      <div className="flex flex-col gap-2 pt-1">
         {tool.affiliate_slug && (
           <AffiliateCTA slug={tool.affiliate_slug} label={`Try ${tool.name}`} className="w-full justify-center" />
         )}
@@ -192,16 +203,11 @@ export function SideBySideDisplay({ toolA, toolB }: Props) {
   const rows = buildRows(toolA, toolB);
 
   return (
-    <div className="space-y-10">
-      {/* Desktop side-by-side / mobile tabs */}
-      <div className="hidden md:grid md:grid-cols-2 md:gap-8">
+    <div className="space-y-8">
+      {/* Tool cards — stacked on mobile, side-by-side on desktop */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
         <ToolColumn tool={toolA} />
         <ToolColumn tool={toolB} />
-      </div>
-
-      {/* Mobile tabbed view */}
-      <div className="md:hidden">
-        <MobileTabsView toolA={toolA} toolB={toolB} />
       </div>
 
       {/* Spec grid — always visible */}
@@ -213,15 +219,10 @@ export function SideBySideDisplay({ toolA, toolB }: Props) {
           Side-by-side specs
         </h2>
 
-        {/* Single table used at all breakpoints.
-            cols: [label 28%] [tool A 36%] [tool B 36%]
-            On mobile the label column is narrower but always present so
-            A and B values stay aligned without horizontal overflow. */}
         <div className="overflow-hidden rounded-xl border border-border">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-border bg-bg-subtle">
-                {/* Empty label header cell */}
                 <th className="w-[28%] border-r border-border px-3 py-3 md:px-4" />
                 <th className="w-[36%] border-r border-border px-3 py-3 text-left md:px-4">
                   <div className="flex items-center gap-2">

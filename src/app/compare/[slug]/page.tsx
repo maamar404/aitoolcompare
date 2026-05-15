@@ -167,11 +167,6 @@ export default async function ComparisonPage({
       {/* Breadcrumbs (includes BreadcrumbList JSON-LD) */}
       <Breadcrumbs items={breadcrumbs} />
 
-      {/* Above-the-fold affiliate disclosure — FTC requirement */}
-      <div className="mt-3 px-4 sm:px-6 lg:px-8">
-        <AffiliateDisclosure compact />
-      </div>
-
       {/* Above-the-fold hero — always rendered regardless of MDX content */}
       <div className="mt-6">
         <ComparisonHero

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { getToolBySlug } from "@/lib/tools";
 import { AffiliateCTA } from "./AffiliateCTA";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 type Props = {
   toolA: string;
@@ -22,14 +21,14 @@ export function ComparisonHero({ toolA, toolB, verdictOneLiner }: Props) {
     tool: ReturnType<typeof getToolBySlug>;
     side: "a" | "b";
   }) => (
-    <div className="flex flex-1 flex-col items-center gap-3 rounded-xl border border-border bg-bg-subtle p-5 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-xl border border-border bg-bg-subtle p-5 text-center">
       <div className="flex h-16 w-16 items-center justify-center rounded-lg border border-border bg-bg p-2">
         <Image
           src={tool.logo_url}
           alt={`${tool.name} logo`}
           width={48}
           height={48}
-          className="h-auto max-h-12 w-auto max-w-[48px] object-contain"
+          className="h-auto max-h-12 w-auto max-w-12 object-contain"
           priority={side === "a"}
         />
       </div>
@@ -52,43 +51,32 @@ export function ComparisonHero({ toolA, toolB, verdictOneLiner }: Props) {
   );
 
   return (
-    <div className="not-prose mb-10">
-      {/* Desktop: side-by-side */}
-      <div className="hidden md:block">
-        <div className="grid grid-cols-2 gap-6">
-          <ToolCard tool={a} side="a" />
-
-          <div className="col-span-2 -my-3 flex items-center justify-center">
-            <span className="z-10 rounded-full border border-border bg-bg px-4 py-1 text-sm font-bold text-text-muted">
-              vs
-            </span>
-          </div>
-
-          <ToolCard tool={b} side="b" />
+    <div className="not-prose mb-10 px-4 sm:px-6 lg:px-8">
+      {/* Mobile: stacked with "vs" divider between cards */}
+      <div className="flex flex-col gap-3 md:hidden">
+        <ToolCard tool={a} side="a" />
+        <div className="flex items-center justify-center">
+          <span className="rounded-full border border-border bg-bg px-4 py-1 text-sm font-bold text-text-muted">
+            vs
+          </span>
         </div>
+        <ToolCard tool={b} side="b" />
+      </div>
 
-        <div className="mt-4 rounded-lg border border-accent bg-accent-bg px-5 py-3 text-center">
-          <p className="text-sm font-medium text-accent-text">{verdictOneLiner}</p>
+      {/* Desktop: side-by-side with "vs" badge overlaid in the center gap */}
+      <div className="relative hidden md:grid md:grid-cols-2 md:gap-6">
+        <ToolCard tool={a} side="a" />
+        <ToolCard tool={b} side="b" />
+        {/* vs badge centered over the gap */}
+        <div className="absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center">
+          <span className="z-10 rounded-full border border-border bg-bg px-3 py-1 text-xs font-bold text-text-muted shadow-sm">
+            vs
+          </span>
         </div>
       </div>
 
-      {/* Mobile: tabbed */}
-      <div className="md:hidden">
-        <Tabs defaultValue="a">
-          <TabsList className="mb-4 w-full">
-            <TabsTrigger value="a" className="flex-1">{a.name}</TabsTrigger>
-            <TabsTrigger value="b" className="flex-1">{b.name}</TabsTrigger>
-          </TabsList>
-          <TabsContent value="a">
-            <ToolCard tool={a} side="a" />
-          </TabsContent>
-          <TabsContent value="b">
-            <ToolCard tool={b} side="b" />
-          </TabsContent>
-        </Tabs>
-        <div className="mt-4 rounded-lg border border-accent bg-accent-bg px-5 py-3 text-center">
-          <p className="text-sm font-medium text-accent-text">{verdictOneLiner}</p>
-        </div>
+      <div className="mt-4 rounded-lg border border-accent bg-accent-bg px-5 py-3 text-center">
+        <p className="text-sm font-medium text-accent-text">{verdictOneLiner}</p>
       </div>
     </div>
   );

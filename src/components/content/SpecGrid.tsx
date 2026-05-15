@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { getToolBySlug } from "@/lib/tools";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 type Props = {
   toolA: string;
@@ -68,7 +68,7 @@ function buildRows(
       b: b.is_ferpa_compliant !== undefined ? yesNo(b.is_ferpa_compliant) : "—",
     },
     {
-      label: "Trains on user data",
+      label: "Trains on data",
       a: yesNo(a.trains_on_user_data),
       b: yesNo(b.trains_on_user_data),
     },
@@ -78,7 +78,7 @@ function buildRows(
       b: b.pricing_model.replace(/-/g, " "),
     },
     {
-      label: "Key integrations",
+      label: "Integrations",
       a: a.integrations.slice(0, 3).map((i) => i.name).join(", ") || "—",
       b: b.integrations.slice(0, 3).map((i) => i.name).join(", ") || "—",
     },
@@ -96,58 +96,55 @@ export function SpecGrid({ toolA, toolB }: Props) {
   const rows = buildRows(a, b);
 
   return (
-    <div className="not-prose my-8">
-      {/* Desktop: two-column table */}
-      <div className="hidden md:block">
-        <table className="w-full rounded-lg border border-border bg-bg-subtle text-sm">
+    <div className="not-prose my-8 px-4 sm:px-6 lg:px-8">
+      <div className="overflow-hidden rounded-xl border border-border">
+        <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="border-b border-border">
-              <th className="px-5 py-3 text-left font-semibold text-text">Feature</th>
-              <th className="px-5 py-3 text-left font-semibold text-text">{a.name}</th>
-              <th className="px-5 py-3 text-left font-semibold text-text">{b.name}</th>
+            <tr className="border-b border-border bg-bg-subtle">
+              {/* Empty label column */}
+              <th className="w-[28%] border-r border-border px-3 py-3 md:px-5" />
+              <th className="w-[36%] border-r border-border px-3 py-3 text-left md:px-5">
+                <div className="flex items-center gap-2">
+                  <Image
+                    src={a.logo_url}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="h-5 w-5 shrink-0 object-contain"
+                  />
+                  <span className="truncate font-semibold text-text">{a.name}</span>
+                </div>
+              </th>
+              <th className="w-[36%] px-3 py-3 text-left md:px-5">
+                <div className="flex items-center gap-2">
+                  <Image
+                    src={b.logo_url}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="h-5 w-5 shrink-0 object-contain"
+                  />
+                  <span className="truncate font-semibold text-text">{b.name}</span>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.label} className="border-b border-border last:border-0">
-                <td className="px-5 py-3 text-text-muted">{row.label}</td>
-                <td className="px-5 py-3 text-text">{row.a}</td>
-                <td className="px-5 py-3 text-text">{row.b}</td>
+              <tr key={row.label} className="border-t border-border">
+                <td className="border-r border-border bg-bg-subtle px-3 py-3 text-xs font-semibold uppercase leading-tight tracking-widest text-text-subtle md:px-5">
+                  {row.label}
+                </td>
+                <td className="border-r border-border px-3 py-3 text-sm text-text-muted md:px-5">
+                  {row.a}
+                </td>
+                <td className="px-3 py-3 text-sm text-text-muted md:px-5">
+                  {row.b}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-
-      {/* Mobile: tab per tool */}
-      <div className="md:hidden">
-        <Tabs defaultValue="a">
-          <TabsList className="mb-4 w-full">
-            <TabsTrigger value="a" className="flex-1">{a.name}</TabsTrigger>
-            <TabsTrigger value="b" className="flex-1">{b.name}</TabsTrigger>
-          </TabsList>
-
-          {(["a", "b"] as const).map((side) => {
-            const tool = side === "a" ? a : b;
-            return (
-              <TabsContent key={side} value={side}>
-                <div className="rounded-lg border border-border bg-bg-subtle">
-                  {rows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="flex items-start justify-between gap-4 border-b border-border px-4 py-3 last:border-0"
-                    >
-                      <span className="shrink-0 text-sm text-text-muted">{row.label}</span>
-                      <span className="text-right text-sm text-text">
-                        {side === "a" ? row.a : row.b}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </TabsContent>
-            );
-          })}
-        </Tabs>
       </div>
     </div>
   );

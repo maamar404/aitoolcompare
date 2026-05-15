@@ -12,6 +12,7 @@ import { siteConfig } from "@/config/site";
 import { mdxComponents } from "@/components/content/MdxComponents";
 import { AffiliateCTA } from "@/components/content/AffiliateCTA";
 import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
+import { CompareTable } from "@/components/content/CompareTable";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqSchema } from "@/components/seo/FaqSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -152,6 +153,7 @@ export default async function PillarPage({
     ...mdxComponents,
     AffiliateCTA,
     AffiliateDisclosure,
+    CompareTable,
   };
 
   return (

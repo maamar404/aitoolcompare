@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
 
+
 type HeadingProps = ComponentPropsWithoutRef<"h2">;
 type ParagraphProps = ComponentPropsWithoutRef<"p">;
 type AnchorProps = ComponentPropsWithoutRef<"a">;
@@ -182,6 +183,44 @@ function Em({ className, children, ...props }: EmProps) {
   );
 }
 
+function Table({ className, children, ...props }: ComponentPropsWithoutRef<"table">) {
+  return (
+    <div className="my-6 overflow-x-auto overflow-hidden rounded-xl border border-border">
+      <table className={`w-full border-collapse text-sm ${className ?? ""}`} {...props}>
+        {children}
+      </table>
+    </div>
+  );
+}
+
+function Thead({ children, ...props }: ComponentPropsWithoutRef<"thead">) {
+  return <thead className="border-b border-border bg-bg-subtle" {...props}>{children}</thead>;
+}
+
+function Tbody({ children, ...props }: ComponentPropsWithoutRef<"tbody">) {
+  return <tbody {...props}>{children}</tbody>;
+}
+
+function Tr({ children, ...props }: ComponentPropsWithoutRef<"tr">) {
+  return <tr className="border-t border-border" {...props}>{children}</tr>;
+}
+
+function Th({ className, children, ...props }: ComponentPropsWithoutRef<"th">) {
+  return (
+    <th className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-widest text-text-subtle ${className ?? ""}`} {...props}>
+      {children}
+    </th>
+  );
+}
+
+function Td({ className, children, ...props }: ComponentPropsWithoutRef<"td">) {
+  return (
+    <td className={`px-4 py-3 text-sm text-text-muted ${className ?? ""}`} {...props}>
+      {children}
+    </td>
+  );
+}
+
 export const mdxComponents = {
   h2: H2,
   h3: H3,
@@ -197,4 +236,10 @@ export const mdxComponents = {
   hr: Hr,
   strong: Strong,
   em: Em,
+  table: Table,
+  thead: Thead,
+  tbody: Tbody,
+  tr: Tr,
+  th: Th,
+  td: Td,
 };

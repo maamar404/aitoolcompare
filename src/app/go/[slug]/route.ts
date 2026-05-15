@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { affiliateLinks } from "@/data/affiliate-links";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { UTM_SOURCE, UTM_MEDIUM } from "@/config/affiliates";
+import { tools } from "@/data/tools";
 
 export const runtime = "nodejs";
 
@@ -12,6 +13,10 @@ export async function GET(request: NextRequest, { params }: Params) {
   const entry = affiliateLinks[slug];
 
   if (!entry) {
+    const tool = tools.find((t) => t.affiliate_slug === slug || t.slug === slug);
+    if (tool) {
+      return NextResponse.redirect(tool.website_url, { status: 302 });
+    }
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 

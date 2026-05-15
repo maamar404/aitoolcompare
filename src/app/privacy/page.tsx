@@ -8,6 +8,37 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
 import { mdxComponents } from "@/components/content/MdxComponents";
 
+const rows = [
+  { data: "Email address (newsletter)", purpose: "Send new review notifications", retention: "Until you unsubscribe" },
+  { data: "Contact form submissions", purpose: "Respond to your inquiry", retention: "12 months" },
+  { data: "Affiliate click logs", purpose: "Internal revenue reporting", retention: "24 months" },
+];
+
+function DataTable() {
+  return (
+    <div className="not-prose my-6 overflow-hidden rounded-xl border border-border">
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="border-b border-border bg-bg-subtle">
+            <th className="px-4 py-3 text-left font-semibold text-text">Data</th>
+            <th className="px-4 py-3 text-left font-semibold text-text">Purpose</th>
+            <th className="px-4 py-3 text-left font-semibold text-text">Retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.data} className="border-t border-border">
+              <td className="px-4 py-3 text-text-muted">{row.data}</td>
+              <td className="px-4 py-3 text-text-muted">{row.purpose}</td>
+              <td className="px-4 py-3 text-text-muted">{row.retention}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
@@ -45,7 +76,7 @@ export default function PrivacyPage() {
       </div>
       <Container className="py-12 md:py-14">
         <div className="mx-auto max-w-prose">
-          <MDXRemote source={content} components={mdxComponents} />
+          <MDXRemote source={content} components={{ ...mdxComponents, DataTable }} />
         </div>
       </Container>
     </>

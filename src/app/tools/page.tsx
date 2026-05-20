@@ -17,14 +17,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/tools"),
-    title: "All AI Tools — AiToolCompare",
+    title: "All AI Tools — Toolentra",
     description: "Browse every AI tool we've reviewed. Filter by profession, category, free tier, HIPAA compliance, and more.",
     images: [{ url: buildOgImageUrl(), width: 1200, height: 630, alt: "All AI Tools" }],
     siteName: siteConfig.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "All AI Tools — AiToolCompare",
+    title: "All AI Tools — Toolentra",
     description: "Browse every AI tool we've reviewed. Filter by profession, category, free tier, HIPAA compliance.",
     images: [buildOgImageUrl()],
   },

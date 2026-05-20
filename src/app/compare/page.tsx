@@ -16,14 +16,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/compare"),
-    title: "Compare AI Tools — AiToolCompare",
+    title: "Compare AI Tools — Toolentra",
     description: "Side-by-side comparison of AI tools. Honest, independent.",
     images: [{ url: buildOgImageUrl(), width: 1200, height: 630, alt: "Compare AI Tools" }],
     siteName: siteConfig.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compare AI Tools — AiToolCompare",
+    title: "Compare AI Tools — Toolentra",
     description: "Side-by-side comparison of AI tools. Honest, independent.",
     images: [buildOgImageUrl()],
   },

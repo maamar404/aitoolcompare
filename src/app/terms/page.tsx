@@ -11,13 +11,13 @@ import { mdxComponents } from "@/components/content/MdxComponents";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "AiToolCompare terms of use. How you may use this site and our content.",
+    "Toolentra terms of use. How you may use this site and our content.",
   alternates: { canonical: buildCanonicalUrl("/terms") },
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/terms"),
-    title: "Terms of Use — AiToolCompare",
-    description: "Terms governing your use of AiToolCompare.",
+    title: "Terms of Use — Toolentra",
+    description: "Terms governing your use of Toolentra.",
     siteName: siteConfig.name,
   },
 };

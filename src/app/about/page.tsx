@@ -11,13 +11,13 @@ import { mdxComponents } from "@/components/content/MdxComponents";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Who runs AiToolCompare, how we test AI tools, how we earn money, and why you can trust our ratings.",
+    "Who runs Toolentra, how we test AI tools, how we earn money, and why you can trust our ratings.",
   alternates: { canonical: buildCanonicalUrl("/about") },
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/about"),
-    title: "About — AiToolCompare",
-    description: "Who runs AiToolCompare and how we test AI tools.",
+    title: "About — Toolentra",
+    description: "Who runs Toolentra and how we test AI tools.",
     siteName: siteConfig.name,
   },
 };
@@ -36,10 +36,10 @@ export default function AboutPage() {
         <Container className="py-10 md:py-14">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About", href: "/about" }]} />
           <h1 className="mt-6 text-4xl font-bold tracking-tight text-text md:text-5xl">
-            About AiToolCompare
+About us
           </h1>
           <p className="mt-4 text-lg text-text-muted">
-            Independent AI tool reviews. We test the tools. We don&apos;t sell them.
+            Independent AI tool reviews. We research every tool in depth. We don&apos;t sell them.
           </p>
         </Container>
       </div>

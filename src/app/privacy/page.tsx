@@ -42,13 +42,13 @@ function DataTable() {
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "AiToolCompare privacy policy. What data we collect, how we use it, and your rights under GDPR and CCPA.",
+    "Toolentra privacy policy. What data we collect, how we use it, and your rights under GDPR and CCPA.",
   alternates: { canonical: buildCanonicalUrl("/privacy") },
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/privacy"),
-    title: "Privacy Policy — AiToolCompare",
-    description: "What data AiToolCompare collects and your privacy rights.",
+    title: "Privacy Policy — Toolentra",
+    description: "What data Toolentra collects and your privacy rights.",
     siteName: siteConfig.name,
   },
 };

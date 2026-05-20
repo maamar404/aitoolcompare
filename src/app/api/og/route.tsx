@@ -54,7 +54,7 @@ async function loadInterFont(weight: 400 | 700): Promise<ArrayBuffer> {
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
 
-  const title = searchParams.get("title") ?? "AiToolCompare";
+  const title = searchParams.get("title") ?? "Toolentra";
   const subtitle = searchParams.get("subtitle") ?? "";
   const type = searchParams.get("type") ?? "blog";
 
@@ -208,7 +208,7 @@ export async function GET(request: NextRequest) {
                 fontWeight: 700,
               }}
             >
-              A
+              T
             </div>
             <div
               style={{
@@ -217,7 +217,7 @@ export async function GET(request: NextRequest) {
                 color: COLORS.text,
               }}
             >
-              AiToolCompare
+              Toolentra
             </div>
           </div>
 

@@ -15,6 +15,14 @@ export type Integration = {
   notes?: string;
 };
 
+export type RatingBreakdown = {
+  ease_of_use: number;       // 0–5: how intuitive and frictionless the tool is
+  feature_depth: number;     // 0–5: breadth and quality of capabilities
+  value_for_money: number;   // 0–5: pricing vs. what you get
+  compliance_security: number; // 0–5: data handling, certifications, privacy posture
+  support_reliability: number; // 0–5: uptime, support quality, vendor responsiveness
+};
+
 export type Tool = {
   // Identity
   slug: string;
@@ -38,7 +46,12 @@ export type Tool = {
 
   // Vendor info
   founded_year?: number;
+  launched_year?: number;    // when the product went live (may differ from founded_year)
   hq_location?: string;
+  employee_count?: string;   // e.g. "11–50", "51–200"
+  user_count?: string;       // e.g. "50,000+", "1M+" — only if publicly verifiable
+  platforms?: string[];      // e.g. ["web", "ios", "android", "chrome-extension"]
+  languages?: string[];      // supported interface/output languages
 
   // Compliance & security
   is_hipaa_compliant: boolean;
@@ -61,7 +74,8 @@ export type Tool = {
   integrations: Integration[];
 
   // Editorial
-  rating: number;
+  ratings: RatingBreakdown;  // sub-scores; overall computed via computeRating()
+  rating: number;            // computed overall — do not set manually, use computeRating()
   pros: string[];
   cons: string[];
   best_for: string[];

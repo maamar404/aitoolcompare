@@ -37,6 +37,7 @@ const toolA: Tool = {
   pricing_tiers: [],
   key_features: ["AI notes"],
   integrations: [],
+  ratings: { ease_of_use: 4.4, feature_depth: 4.4, value_for_money: 4.4, compliance_security: 4.4, support_reliability: 4.4 },
   rating: 4.4,
   pros: ["Pro 1", "Pro 2", "Pro 3"],
   cons: ["Con 1", "Con 2"],

@@ -82,6 +82,14 @@ const integrationSchema = z.object({
   notes: z.string().optional(),
 });
 
+const ratingBreakdownSchema = z.object({
+  ease_of_use: z.number().min(0).max(5),
+  feature_depth: z.number().min(0).max(5),
+  value_for_money: z.number().min(0).max(5),
+  compliance_security: z.number().min(0).max(5),
+  support_reliability: z.number().min(0).max(5),
+});
+
 const toolSchema = z.object({
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/, "slug must be kebab-case"),
   name: z.string().min(1),
@@ -96,7 +104,12 @@ const toolSchema = z.object({
   primary_profession_ids: z.array(z.string().min(1)).min(1),
   task_ids: z.array(z.string()),
   founded_year: z.number().int().optional(),
+  launched_year: z.number().int().optional(),
   hq_location: z.string().optional(),
+  employee_count: z.string().optional(),
+  user_count: z.string().optional(),
+  platforms: z.array(z.string()).optional(),
+  languages: z.array(z.string()).optional(),
   is_hipaa_compliant: z.boolean(),
   hipaa_baa_available: z.boolean(),
   is_soc2_compliant: z.boolean().optional(),
@@ -111,6 +124,7 @@ const toolSchema = z.object({
   pricing_tiers: z.array(pricingTierSchema),
   key_features: z.array(z.string().min(1)).min(1),
   integrations: z.array(integrationSchema),
+  ratings: ratingBreakdownSchema,
   rating: z.number().min(0).max(5),
   pros: z.array(z.string().min(1)).min(3).max(5),
   cons: z.array(z.string().min(1)).min(2).max(4),

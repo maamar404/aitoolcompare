@@ -1,4 +1,4 @@
-export type { Tool, PricingTier, Integration } from "./tools";
+export type { Tool, PricingTier, Integration, RatingBreakdown } from "./tools";
 export type { Profession } from "./professions";
 export type { Task } from "./tasks";
 export type { Category } from "./categories";

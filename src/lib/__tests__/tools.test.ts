@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import type { Tool } from "@/types";
 
 // Fixture tools for testing without depending on live data/tools.ts content.
@@ -25,6 +25,7 @@ const fixtureTools: Tool[] = [
     pricing_tiers: [],
     key_features: ["Feature 1"],
     integrations: [],
+    ratings: { ease_of_use: 4.2, feature_depth: 4.2, value_for_money: 4.2, compliance_security: 4.2, support_reliability: 4.2 },
     rating: 4.2,
     pros: ["Pro 1", "Pro 2", "Pro 3"],
     cons: ["Con 1", "Con 2"],
@@ -57,6 +58,7 @@ const fixtureTools: Tool[] = [
     pricing_tiers: [],
     key_features: ["Feature 1"],
     integrations: [],
+    ratings: { ease_of_use: 3.8, feature_depth: 3.8, value_for_money: 3.8, compliance_security: 3.8, support_reliability: 3.8 },
     rating: 3.8,
     pros: ["Pro 1", "Pro 2", "Pro 3"],
     cons: ["Con 1", "Con 2"],
@@ -89,6 +91,7 @@ const fixtureTools: Tool[] = [
     pricing_tiers: [],
     key_features: ["Feature 1"],
     integrations: [],
+    ratings: { ease_of_use: 4.0, feature_depth: 4.0, value_for_money: 4.0, compliance_security: 4.0, support_reliability: 4.0 },
     rating: 4.0,
     pros: ["Pro 1", "Pro 2", "Pro 3"],
     cons: ["Con 1", "Con 2"],

@@ -12,7 +12,7 @@ import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/layout/Container";
-import type { Tool, PricingTier, Integration } from "@/types";
+import type { Tool, PricingTier, Integration, RatingBreakdown } from "@/types";
 
 type Params = { slug: string };
 
@@ -185,6 +185,17 @@ export default async function ToolProfilePage({
 
       <Container className="py-12 md:py-16">
         <div className="space-y-14">
+
+          {/* ── Rating breakdown ───────────────────────────────────────────── */}
+          <section aria-labelledby="rating-breakdown-heading">
+            <h2
+              id="rating-breakdown-heading"
+              className="text-3xl font-semibold tracking-tight text-text mb-6"
+            >
+              How we rated it
+            </h2>
+            <RatingBreakdownPanel ratings={tool.ratings} overall={tool.rating} />
+          </section>
 
           {/* ── Key facts ──────────────────────────────────────────────────── */}
           <section aria-labelledby="key-facts-heading">
@@ -391,6 +402,51 @@ function RatingBadge({ rating }: { rating: number }) {
   );
 }
 
+function RatingBreakdownPanel({ ratings, overall }: { ratings: RatingBreakdown; overall: number }) {
+  const dimensions: { label: string; key: keyof RatingBreakdown; description: string }[] = [
+    { label: "Features & depth", key: "feature_depth", description: "Breadth and quality of capabilities" },
+    { label: "Compliance & security", key: "compliance_security", description: "Data handling, certifications, privacy posture" },
+    { label: "Ease of use", key: "ease_of_use", description: "How intuitive and frictionless the tool is" },
+    { label: "Value for money", key: "value_for_money", description: "Pricing vs. what you get" },
+    { label: "Support & reliability", key: "support_reliability", description: "Uptime, support quality, vendor responsiveness" },
+  ];
+
+  return (
+    <div className="rounded-xl border border-border bg-bg-subtle p-6">
+      <div className="mb-6 flex items-center gap-4">
+        <div className="text-center">
+          <p className="text-4xl font-bold text-text">{overall.toFixed(1)}</p>
+          <p className="text-xs text-text-subtle mt-0.5">out of 5</p>
+        </div>
+        <div className="h-12 w-px bg-border" aria-hidden="true" />
+        <p className="text-sm text-text-muted leading-relaxed max-w-xs">
+          Weighted score: features &amp; compliance (25% each), ease of use &amp; value (20% each), support (10%).
+        </p>
+      </div>
+      <ul className="space-y-4">
+        {dimensions.map(({ label, key, description }) => {
+          const score = ratings[key];
+          const pct = Math.round((score / 5) * 100);
+          return (
+            <li key={key}>
+              <div className="mb-1.5 flex items-center justify-between">
+                <div>
+                  <span className="text-sm font-semibold text-text">{label}</span>
+                  <span className="ml-2 text-xs text-text-subtle">{description}</span>
+                </div>
+                <span className="text-sm font-bold text-text tabular-nums">{score.toFixed(1)}</span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-bg-muted" role="progressbar" aria-valuenow={score} aria-valuemin={0} aria-valuemax={5} aria-label={label}>
+                <div className="h-full rounded-full bg-accent transition-all duration-300" style={{ width: `${pct}%` }} />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function KeyFacts({ tool }: { tool: Tool }) {
   const facts: { label: string; value: string | null }[] = [
     {
@@ -439,8 +495,19 @@ function KeyFacts({ tool }: { tool: Tool }) {
       label: "Trains on user data",
       value: tool.trains_on_user_data ? "Yes" : "No",
     },
-    ...(tool.founded_year !== undefined
-      ? [{ label: "Founded", value: String(tool.founded_year) }]
+    ...(tool.launched_year !== undefined
+      ? [{ label: "Launched", value: String(tool.launched_year) }]
+      : tool.founded_year !== undefined
+        ? [{ label: "Founded", value: String(tool.founded_year) }]
+        : []),
+    ...(tool.user_count !== undefined
+      ? [{ label: "Users", value: tool.user_count }]
+      : []),
+    ...(tool.platforms !== undefined && tool.platforms.length > 0
+      ? [{ label: "Platforms", value: tool.platforms.map((p) => p === "chrome-extension" ? "Chrome ext." : p.charAt(0).toUpperCase() + p.slice(1)).join(", ") }]
+      : []),
+    ...(tool.hq_location !== undefined
+      ? [{ label: "HQ", value: tool.hq_location }]
       : []),
     {
       label: "Last updated",

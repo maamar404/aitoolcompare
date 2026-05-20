@@ -1,5 +1,17 @@
 import { tools } from "@/data/tools";
-import type { Tool } from "@/types";
+import type { Tool, RatingBreakdown } from "@/types";
+
+// Weights: feature_depth 25%, compliance_security 25%, ease_of_use 20%,
+// value_for_money 20%, support_reliability 10%
+export function computeRating(r: RatingBreakdown): number {
+  const raw =
+    r.feature_depth * 0.25 +
+    r.compliance_security * 0.25 +
+    r.ease_of_use * 0.2 +
+    r.value_for_money * 0.2 +
+    r.support_reliability * 0.1;
+  return Math.round(raw * 10) / 10;
+}
 
 export function getAllTools(): Tool[] {
   return tools.filter((t) => t.is_published);

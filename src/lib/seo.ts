@@ -209,7 +209,7 @@ export function buildBlogIndexSchema(posts: BlogPostSummary[]) {
     name: `Blog — ${siteConfig.name}`,
     url: absoluteUrl("/blog"),
     description:
-      "Industry analysis, deep dives, and honest opinions on AI tools for therapists, real estate agents, and teachers.",
+      "Industry analysis, deep dives, and honest opinions on AI tools for professionals — therapists, real estate agents, teachers, and more.",
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,

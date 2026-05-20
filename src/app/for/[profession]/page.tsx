@@ -40,7 +40,7 @@ export async function generateMetadata({
 
   // Use pillar MDX title/description if available
   let title = `Best AI Tools for ${prof.name_plural} in 2026`;
-  let description = `Honest, independent reviews of the best AI tools for ${prof.name_plural.toLowerCase()}. We tested every tool — here are the real pros, cons, and pricing.`;
+  let description = `Honest, independent reviews of the best AI tools for ${prof.name_plural.toLowerCase()}. In-depth research on every tool — real pros, cons, and pricing.`;
 
   try {
     const pillar = getMdxBySlug("pillars", profession);
@@ -177,7 +177,7 @@ export default async function PillarPage({
               {prof.description}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-text-subtle">
-              <span>{tools.length} tools tested</span>
+              <span>{tools.length} tools reviewed</span>
               <span aria-hidden="true">·</span>
               <span>{reviews.length} in-depth reviews</span>
               <span aria-hidden="true">·</span>
@@ -257,7 +257,7 @@ export default async function PillarPage({
               id="all-tools-heading"
               className="text-3xl font-semibold tracking-tight text-text mb-6"
             >
-              All tools we tested
+              All tools we reviewed
             </h2>
             <div className="overflow-x-auto rounded-lg border border-border">
               <table className="w-full min-w-[560px] text-sm">

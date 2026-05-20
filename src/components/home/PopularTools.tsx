@@ -23,7 +23,7 @@ export function PopularTools() {
               Top-rated AI tools
             </h2>
             <p className="mt-2 text-base text-text-muted">
-              Ranked by our editorial rating after hands-on testing.
+              Ranked by our editorial rating based on in-depth research.
             </p>
           </div>
           <Link

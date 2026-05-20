@@ -1,9 +1,9 @@
 export function TrustBlock() {
   const stats = [
-    { value: "6", label: "tools tested at launch" },
-    { value: "30", label: "days per hands-on test" },
+    { value: "6", label: "tools reviewed at launch" },
     { value: "3", label: "professions covered" },
     { value: "0", label: "vendor-paid placements" },
+    { value: "100%", label: "independent research" },
   ];
 
   return (

@@ -16,14 +16,14 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Industry analysis, deep dives, and honest opinions on AI tools for therapists, real estate agents, and teachers.",
+    "Industry analysis, deep dives, and honest opinions on AI tools for professionals — therapists, real estate agents, teachers, and more.",
   alternates: { canonical: buildCanonicalUrl("/blog") },
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/blog"),
-    title: "Blog — AiToolCompare",
+    title: "Blog — Toolentra",
     description:
-      "Industry analysis, deep dives, and honest opinions on AI tools for therapists, real estate agents, and teachers.",
+      "Industry analysis, deep dives, and honest opinions on AI tools for professionals — therapists, real estate agents, teachers, and more.",
     images: [
       {
         url: buildOgImageUrl(
@@ -31,16 +31,16 @@ export const metadata: Metadata = {
         ),
         width: 1200,
         height: 630,
-        alt: "AiToolCompare Blog",
+        alt: "Toolentra Blog",
       },
     ],
     siteName: siteConfig.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog — AiToolCompare",
+    title: "Blog — Toolentra",
     description:
-      "Industry analysis, deep dives, and honest opinions on AI tools for therapists, real estate agents, and teachers.",
+      "Industry analysis, deep dives, and honest opinions on AI tools for professionals — therapists, real estate agents, teachers, and more.",
     images: [
       buildOgImageUrl(
         `/api/og?title=${encodeURIComponent("Blog")}&type=index`,

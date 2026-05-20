@@ -39,7 +39,7 @@ export async function generateMetadata({
   }
 
   const title = `Best AI Tools for ${task.name} in 2026`;
-  const description = `We tested every AI tool for ${task.name.toLowerCase()}. Here are honest rankings with pros, cons, and pricing.`;
+  const description = `In-depth research on every AI tool for ${task.name.toLowerCase()}. Honest rankings with pros, cons, and pricing.`;
   const canonical = buildCanonicalUrl(`/tasks/${slug}`);
   const ogImage = buildOgImageUrl(
     `/api/og?title=${encodeURIComponent(title)}&type=task`,
@@ -133,7 +133,7 @@ export default async function TaskPage({
               {task.description}
             </p>
             <p className="mt-3 text-sm text-text-subtle">
-              {tools.length} tool{tools.length !== 1 ? "s" : ""} tested and
+              {tools.length} tool{tools.length !== 1 ? "s" : ""} reviewed and
               ranked · Updated May 2026
             </p>
           </div>

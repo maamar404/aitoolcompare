@@ -68,7 +68,7 @@ export default function TasksIndexPage() {
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-text-muted">
               Find the right AI tool for a specific job — not a profession. Every
-              task page lists tested tools, honest ratings, and links to full
+              task page lists reviewed tools, honest ratings, and links to full
               reviews.
             </p>
           </div>

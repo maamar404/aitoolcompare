@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { footerNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
@@ -16,11 +17,17 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="text-base font-bold tracking-tight text-text hover:text-accent">
-              {siteConfig.name}
+            <Link href="/" aria-label={siteConfig.name} className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <Image
+                src="/images/toolentra-logo.svg"
+                alt={siteConfig.name}
+                width={120}
+                height={32}
+                className="h-7 w-auto"
+              />
             </Link>
             <p className="mt-3 text-sm text-text-subtle leading-relaxed">
-              Honest, independent AI tool reviews. We test the tools. We don&apos;t sell them.
+              Honest, independent AI tool reviews. We research every tool in depth. We don&apos;t sell them.
             </p>
           </div>
 

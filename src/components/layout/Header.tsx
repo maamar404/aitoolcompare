@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { mainNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
@@ -12,9 +13,17 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex-shrink-0 text-lg font-bold tracking-tight text-text hover:text-accent"
+            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            aria-label={siteConfig.name}
           >
-            {siteConfig.name}
+            <Image
+              src="/images/toolentra-logo.svg"
+              alt={siteConfig.name}
+              width={140}
+              height={36}
+              className="h-8 w-auto"
+              priority
+            />
           </Link>
 
           {/* Desktop nav */}

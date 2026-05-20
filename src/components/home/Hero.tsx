@@ -15,8 +15,7 @@ export function Hero() {
               <span className="text-accent">Not just the popular one.</span>
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-text-muted md:text-xl">
-              We test AI tools for therapists, real estate agents, and teachers — then
-              tell you exactly what works, what doesn&apos;t, and what it costs.
+              Independent, in-depth research on AI tools for professionals — therapists, real estate agents, teachers, and more — so you know exactly what works, what doesn&apos;t, and what it costs.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
@@ -39,7 +38,7 @@ export function Hero() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckMark />
-                30-day hands-on tests
+                In-depth independent research
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckMark />

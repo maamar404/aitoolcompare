@@ -23,7 +23,7 @@ export function FeaturedComparisons() {
               Head-to-head comparisons
             </h2>
             <p className="mt-2 text-base text-text-muted">
-              Can&apos;t decide between two tools? We ran both for 30 days.
+              Can&apos;t decide between two tools? We researched both in depth.
             </p>
           </div>
           <Link

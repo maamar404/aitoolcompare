@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -18,8 +19,14 @@ export function MobileNav({ siteName }: Props) {
       </SheetTrigger>
       <SheetContent side="left" className="bg-bg w-72 p-0">
         <SheetHeader className="border-b border-border px-6 py-4">
-          <SheetTitle className="text-left text-base font-semibold text-text">
-            {siteName}
+          <SheetTitle className="text-left">
+            <Image
+              src="/images/toolentra-logo.svg"
+              alt={siteName}
+              width={120}
+              height={32}
+              className="h-7 w-auto"
+            />
           </SheetTitle>
         </SheetHeader>
         <nav aria-label="Mobile navigation">

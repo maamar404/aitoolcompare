@@ -27,8 +27,7 @@ export function DisclosureBanner() {
     >
       <div className="mx-auto flex max-w-screen-xl items-center justify-between gap-4">
         <p className="text-xs text-accent-text">
-          <span className="font-semibold">Affiliate disclosure:</span> We earn a
-          commission on some links at no cost to you. Our rankings are independent.{" "}
+          <span className="font-semibold">Editorial independence:</span> We have no affiliate relationships and earn nothing from the tools we review. Our rankings are based solely on research.{" "}
           <Link
             href="/disclosure"
             className="underline underline-offset-2 transition-colors duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1"

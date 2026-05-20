@@ -8,13 +8,13 @@ import { ContactForm } from "./ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact AiToolCompare. Questions about reviews, corrections, or media inquiries.",
+    "Contact Toolentra. Questions about reviews, partnership enquiries, corrections, or media inquiries.",
   alternates: { canonical: buildCanonicalUrl("/contact") },
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/contact"),
-    title: "Contact — AiToolCompare",
-    description: "Get in touch with the AiToolCompare editorial team.",
+    title: "Contact — Toolentra",
+    description: "Get in touch with the Toolentra editorial team.",
     siteName: siteConfig.name,
   },
 };
@@ -51,6 +51,7 @@ export default function ContactPage() {
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm text-text-muted">
                   <li>Factual corrections to a review or comparison</li>
+                  <li>Partnership and sponsorship enquiries</li>
                   <li>Questions about our methodology</li>
                   <li>Media and press enquiries</li>
                   <li>Privacy requests (include "Privacy Request" in subject)</li>
@@ -61,9 +62,8 @@ export default function ContactPage() {
                   What we don&apos;t respond to
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm text-text-muted">
-                  <li>Requests for paid placements or sponsored reviews</li>
                   <li>Vendor requests to improve a rating without editorial justification</li>
-                  <li>Guest post requests</li>
+                  <li>Unsolicited guest post requests</li>
                 </ul>
               </div>
             </div>

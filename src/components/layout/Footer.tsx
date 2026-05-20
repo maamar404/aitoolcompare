@@ -57,7 +57,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
           <p className="text-xs text-text-subtle">
-            Independent reviews. No affiliate relationships.{" "}
+            Some links may be affiliate or sponsored.{" "}
             <Link href="/disclosure" className="underline hover:text-text">
               See disclosure.
             </Link>

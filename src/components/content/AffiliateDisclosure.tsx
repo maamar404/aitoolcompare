@@ -4,13 +4,14 @@ export function AffiliateDisclosure() {
   return (
     <div className="not-prose my-10 text-center text-xs text-text-subtle">
       <p>
-        Some links on this page point to vendor websites. We currently have no affiliate relationships — we earn nothing when you click.{" "}
+        Some links on this page may be affiliate links or sponsored content — see our{" "}
         <Link
           href="/disclosure"
           className="underline underline-offset-2 transition-colors duration-150 hover:text-text"
         >
-          Our reviews are always independent.
+          disclosure policy
         </Link>
+        . Sponsorship does not affect our editorial conclusions.
       </p>
     </div>
   );

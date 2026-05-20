@@ -9,15 +9,15 @@ import { Container } from "@/components/layout/Container";
 import { mdxComponents } from "@/components/content/MdxComponents";
 
 export const metadata: Metadata = {
-  title: "Affiliate Disclosure",
+  title: "Disclosure",
   description:
-    "Full affiliate disclosure for AiToolCompare. How we earn money, which vendors we work with, and how that doesn't affect our rankings.",
+    "Toolentra's editorial independence policy. We currently have no affiliate relationships — our reviews are not influenced by commercial interests.",
   alternates: { canonical: buildCanonicalUrl("/disclosure") },
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/disclosure"),
-    title: "Affiliate Disclosure — AiToolCompare",
-    description: "How AiToolCompare earns money and our affiliate relationships.",
+    title: "Disclosure — Toolentra",
+    description: "Toolentra's editorial independence policy. No affiliate relationships. Reviews are never influenced by commercial interests.",
     siteName: siteConfig.name,
   },
 };
@@ -36,7 +36,7 @@ export default function DisclosurePage() {
         <Container className="py-10 md:py-14">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Disclosure", href: "/disclosure" }]} />
           <h1 className="mt-6 text-4xl font-bold tracking-tight text-text md:text-5xl">
-            Affiliate Disclosure
+            Disclosure
           </h1>
           <p className="mt-4 text-lg text-text-muted">
             How we earn money and what that means for our reviews.

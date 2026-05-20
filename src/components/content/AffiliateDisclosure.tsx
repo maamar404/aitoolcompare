@@ -4,7 +4,7 @@ export function AffiliateDisclosure() {
   return (
     <div className="not-prose my-10 text-center text-xs text-text-subtle">
       <p>
-        Some links on this page are affiliate links — we may earn a small commission at no extra cost to you.{" "}
+        Some links on this page point to vendor websites. We currently have no affiliate relationships — we earn nothing when you click.{" "}
         <Link
           href="/disclosure"
           className="underline underline-offset-2 transition-colors duration-150 hover:text-text"

@@ -1,9 +1,76 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { mainNav } from "@/config/nav";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { ChevronDown } from "lucide-react";
+import { professionDropdown, taskDropdown, mainNavLinks } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 import { Container } from "./Container";
 import { MobileNav } from "./MobileNav";
+import type { NavDropdown } from "@/config/nav";
+
+function DropdownMenu({ dropdown }: { dropdown: NavDropdown }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLLIElement>(null);
+
+  const close = useCallback(() => setOpen(false), []);
+
+  // Close on outside click or Escape
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") close();
+    }
+    function onPointer(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) close();
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointer);
+    };
+  }, [open, close]);
+
+  return (
+    <li ref={ref} className="relative">
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-text-muted hover:bg-bg-subtle hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-150"
+      >
+        {dropdown.label}
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <ul
+          role="menu"
+          className="absolute left-0 top-full mt-1.5 z-50 min-w-50 rounded-xl border border-border bg-bg py-1.5 shadow-lg"
+        >
+          {dropdown.items.map((item) => (
+            <li key={item.href} role="none">
+              <Link
+                href={item.href}
+                role="menuitem"
+                onClick={close}
+                className="block px-4 py-2.5 text-sm text-text-muted hover:bg-bg-subtle hover:text-text focus-visible:outline-none focus-visible:bg-bg-subtle focus-visible:text-text transition-colors duration-150"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
 
 export function Header() {
   return (
@@ -29,11 +96,13 @@ export function Header() {
           {/* Desktop nav */}
           <nav aria-label="Main navigation" className="hidden md:flex">
             <ul className="flex items-center gap-1">
-              {mainNav.map((item) => (
+              <DropdownMenu dropdown={professionDropdown} />
+              <DropdownMenu dropdown={taskDropdown} />
+              {mainNavLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="rounded-md px-3 py-2 text-sm font-medium text-text-muted hover:bg-bg-subtle hover:text-text"
+                    className="rounded-md px-3 py-2 text-sm font-medium text-text-muted hover:bg-bg-subtle hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-150"
                   >
                     {item.label}
                   </Link>

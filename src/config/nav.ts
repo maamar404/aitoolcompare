@@ -3,17 +3,55 @@ export type NavItem = {
   href: string;
 };
 
+export type NavDropdown = {
+  label: string;
+  items: NavItem[];
+};
+
 export type FooterNav = {
   professions: NavItem[];
   tools: NavItem[];
   legal: NavItem[];
 };
 
+export const professionDropdown: NavDropdown = {
+  label: "By profession",
+  items: [
+    { label: "Therapists", href: "/for/therapists" },
+    { label: "Real Estate Agents", href: "/for/real-estate-agents" },
+    { label: "Teachers", href: "/for/teachers" },
+  ],
+};
+
+export const taskDropdown: NavDropdown = {
+  label: "By task",
+  items: [
+    { label: "Progress Notes", href: "/tasks/progress-notes" },
+    { label: "Treatment Plans", href: "/tasks/treatment-plans" },
+    { label: "Session Transcription", href: "/tasks/session-transcription" },
+    { label: "Listing Copywriting", href: "/tasks/listing-copywriting" },
+    { label: "Client Emails", href: "/tasks/client-emails" },
+    { label: "Market Analysis", href: "/tasks/market-analysis" },
+    { label: "Lesson Planning", href: "/tasks/lesson-planning" },
+    { label: "Grading & Feedback", href: "/tasks/grading-feedback" },
+    { label: "Parent Communication", href: "/tasks/parent-communication" },
+    { label: "Meeting Summaries", href: "/tasks/meeting-summaries" },
+  ],
+};
+
+export const mainNavLinks: NavItem[] = [
+  { label: "Compare Tools", href: "/compare" },
+  { label: "All Tools", href: "/tools" },
+  { label: "Blog", href: "/blog" },
+];
+
+// Legacy flat list — kept for MobileNav compatibility
 export const mainNav: NavItem[] = [
   { label: "For Therapists", href: "/for/therapists" },
   { label: "For Real Estate Agents", href: "/for/real-estate-agents" },
   { label: "For Teachers", href: "/for/teachers" },
   { label: "Compare Tools", href: "/compare" },
+  { label: "All Tools", href: "/tools" },
   { label: "Blog", href: "/blog" },
 ];
 

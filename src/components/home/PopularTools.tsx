@@ -11,19 +11,22 @@ export function PopularTools() {
   return (
     <section
       aria-labelledby="popular-tools-heading"
-      className="border-t border-border bg-bg-subtle py-16 md:py-20"
+      className="border-t border-border bg-bg-subtle py-16 md:py-24"
     >
-      <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex items-end justify-between gap-4">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 flex items-end justify-between gap-4">
           <div className="max-w-lg">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+              Editorial rankings
+            </p>
             <h2
               id="popular-tools-heading"
-              className="text-3xl font-semibold tracking-tight text-text"
+              className="text-3xl font-bold tracking-tight text-text md:text-4xl"
             >
               Top-rated AI tools
             </h2>
-            <p className="mt-2 text-base text-text-muted">
-              Ranked by our editorial rating based on in-depth research.
+            <p className="mt-3 text-base text-text-muted">
+              Scored across 5 dimensions: features, compliance, ease of use, value, and support.
             </p>
           </div>
           <Link
@@ -34,36 +37,41 @@ export function PopularTools() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool, i) => (
             <div
               key={tool.slug}
-              className="flex flex-col gap-4 rounded-xl border border-border bg-bg p-5"
+              className="group relative flex flex-col gap-4 rounded-2xl border border-border bg-bg p-5 transition-colors duration-150 hover:border-border-strong"
             >
-              {/* Header row */}
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-subtle p-1.5">
+              {/* Rank badge */}
+              <div className="absolute top-4 right-4 flex h-7 w-7 items-center justify-center rounded-full bg-bg-muted text-xs font-bold text-text-subtle">
+                #{i + 1}
+              </div>
+
+              {/* Header */}
+              <div className="flex items-center gap-3 pr-8">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle p-2">
                   <Image
                     src={tool.logo_url}
                     alt={`${tool.name} logo`}
                     width={32}
                     height={32}
-                    className="h-auto max-h-7 w-auto max-w-8 object-contain"
+                    className="h-auto max-h-7 w-auto max-w-7 object-contain"
                     loading="lazy"
                   />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <Link
-                      href={`/tools/${tool.slug}`}
-                      className="truncate font-semibold text-text transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-                    >
-                      {tool.name}
-                    </Link>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs text-text-subtle">
-                    <StarIcon />
-                    {tool.rating.toFixed(1)} / 5
+                <div className="min-w-0">
+                  <Link
+                    href={`/tools/${tool.slug}`}
+                    className="block truncate font-bold text-text transition-colors duration-150 group-hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+                  >
+                    {tool.name}
+                  </Link>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <RatingStars rating={tool.rating} />
+                    <span className="text-xs font-semibold text-text-muted tabular-nums">
+                      {tool.rating.toFixed(1)}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -72,15 +80,20 @@ export function PopularTools() {
                 {tool.verdict_short}
               </p>
 
+              {/* Chips */}
               <div className="flex flex-wrap gap-1.5">
-                {tool.starting_price_usd !== null && (
+                {tool.starting_price_usd !== null ? (
                   <Chip>From ${tool.starting_price_usd}/mo</Chip>
+                ) : (
+                  <Chip>Custom pricing</Chip>
                 )}
-                {tool.has_free_tier && <Chip>Free tier</Chip>}
+                {tool.has_free_tier && <Chip accent>Free tier</Chip>}
                 {tool.is_hipaa_compliant && <Chip>HIPAA ✓</Chip>}
+                {tool.is_ferpa_compliant && <Chip>FERPA ✓</Chip>}
               </div>
 
-              <div className="mt-auto flex items-center gap-2">
+              {/* Actions */}
+              <div className="mt-auto flex items-center gap-2 pt-1 border-t border-border">
                 <AffiliateCTA
                   slug={tool.affiliate_slug}
                   href={tool.website_url}
@@ -102,17 +115,48 @@ export function PopularTools() {
   );
 }
 
-function StarIcon() {
+function RatingStars({ rating }: { rating: number }) {
+  const full = Math.floor(rating / 1);
+  const pct = Math.round((rating % 1) * 100);
   return (
-    <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M8 1.5l1.84 3.73 4.11.6-2.98 2.9.71 4.1L8 10.77l-3.68 1.06.71-4.1L2.05 5.83l4.11-.6L8 1.5z" />
-    </svg>
+    <div className="flex items-center gap-0.5" aria-hidden="true">
+      {Array.from({ length: 5 }, (_, i) => {
+        const filled = i < Math.floor(rating);
+        const partial = !filled && i === Math.floor(rating) && pct > 0;
+        return (
+          <svg key={i} className="h-3 w-3" viewBox="0 0 12 12" aria-hidden="true">
+            {partial ? (
+              <>
+                <defs>
+                  <linearGradient id={`star-${full}-${i}`}>
+                    <stop offset={`${pct}%`} stopColor="var(--color-accent)" />
+                    <stop offset={`${pct}%`} stopColor="var(--color-border-strong)" />
+                  </linearGradient>
+                </defs>
+                <path d="M6 1l1.24 2.5 2.76.4-2 1.95.47 2.75L6 7.25l-2.47 1.35.47-2.75-2-1.95 2.76-.4L6 1z" fill={`url(#star-${full}-${i})`} />
+              </>
+            ) : (
+              <path
+                d="M6 1l1.24 2.5 2.76.4-2 1.95.47 2.75L6 7.25l-2.47 1.35.47-2.75-2-1.95 2.76-.4L6 1z"
+                fill={filled ? "var(--color-accent)" : "var(--color-border-strong)"}
+              />
+            )}
+          </svg>
+        );
+      })}
+    </div>
   );
 }
 
-function Chip({ children }: { children: React.ReactNode }) {
+function Chip({ children, accent }: { children: React.ReactNode; accent?: boolean }) {
   return (
-    <span className="rounded-full bg-bg-muted px-2.5 py-0.5 text-xs font-medium text-text-muted">
+    <span
+      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+        accent
+          ? "bg-accent-bg text-accent-text"
+          : "bg-bg-muted text-text-muted"
+      }`}
+    >
       {children}
     </span>
   );

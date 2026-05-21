@@ -1,23 +1,19 @@
 export function TrustBlock() {
   const stats = [
-    { value: "6+", label: "Tools reviewed", sub: "across 3 professions" },
-    { value: "5", label: "Rating dimensions", sub: "features, compliance, value, ease, support" },
-    { value: "0", label: "Vendor-paid placements", sub: "ever, in any review" },
-    { value: "100%", label: "Independent research", sub: "no brand deals influencing scores" },
+    { value: "6", label: "tools reviewed at launch" },
+    { value: "3", label: "professions covered" },
+    { value: "0", label: "vendor-paid placements" },
+    { value: "100%", label: "independent research" },
   ];
 
   return (
-    <section aria-label="Editorial standards" className="border-b border-border bg-bg-subtle">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <dl className="grid grid-cols-2 md:grid-cols-4">
-          {stats.map(({ value, label, sub }, i) => (
-            <div
-              key={label}
-              className={`flex flex-col gap-1 px-6 py-8 md:px-8 ${i !== 0 ? "border-l border-border" : ""} ${i >= 2 ? "border-t border-border md:border-t-0" : ""}`}
-            >
-              <dt className="text-3xl font-bold tracking-tight text-text">{value}</dt>
-              <dd className="text-sm font-semibold text-text-muted">{label}</dd>
-              <dd className="text-xs text-text-subtle leading-relaxed">{sub}</dd>
+    <section aria-label="Editorial standards" className="border-b border-border">
+      <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
+        <dl className="grid grid-cols-2 divide-x divide-y divide-border md:grid-cols-4 md:divide-y-0">
+          {stats.map(({ value, label }) => (
+            <div key={label} className="px-6 py-8 text-center first:pl-0 last:pr-0 md:px-8">
+              <dt className="text-4xl font-bold tracking-tight text-text">{value}</dt>
+              <dd className="mt-1 text-sm text-text-muted">{label}</dd>
             </div>
           ))}
         </dl>

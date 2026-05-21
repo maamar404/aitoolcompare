@@ -25,7 +25,7 @@ export function DisclosureBanner() {
     <div
       className="w-full border-b border-border bg-accent-bg px-4 py-2.5"
     >
-      <div className="mx-auto flex max-w-screen-xl items-center justify-between gap-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
         <p className="text-xs text-accent-text">
           <span className="font-semibold">Disclosure:</span> We currently have no affiliate programs or sponsored content. Some links may become affiliate links in the future — we will always label them clearly and our editorial conclusions will remain independent.{" "}
           <Link

@@ -2,8 +2,13 @@ import Link from "next/link";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="border-b border-border bg-bg-subtle">
-      <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-border bg-bg">
+      {/* Subtle line grid */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-size-[48px_48px] opacity-40" aria-hidden="true" />
+      {/* Accent glow top-left */}
+      <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-accent opacity-[0.06] blur-3xl" aria-hidden="true" />
+
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="py-16 md:py-24 lg:py-28">
           <div className="max-w-3xl">
             <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-accent">

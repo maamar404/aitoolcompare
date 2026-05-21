@@ -150,7 +150,7 @@ export default async function ToolProfilePage({
                 alt={`${tool.name} logo`}
                 width={48}
                 height={48}
-                className="h-auto max-h-10 w-auto max-w-[48px] object-contain"
+                className="h-auto max-h-10 w-auto max-w-12 object-contain"
                 priority
               />
             </div>
@@ -602,7 +602,7 @@ function AllIntegrations({ integrations }: { integrations: Integration[] }) {
 
   return (
     <div className="overflow-x-auto rounded-lg border border-border">
-      <table className="w-full min-w-[400px] text-sm">
+      <table className="w-full min-w-100 text-sm">
         <thead className="bg-bg-subtle">
           <tr className="border-b border-border">
             <th className="px-4 py-3 text-left font-semibold text-text">Integration</th>
@@ -641,7 +641,7 @@ function AlternativeCard({ tool }: { tool: Tool }) {
             alt={`${tool.name} logo`}
             width={28}
             height={28}
-            className="h-auto max-h-6 w-auto max-w-[28px] object-contain"
+            className="h-auto max-h-6 w-auto max-w-7 object-contain"
           />
         </div>
         <div className="flex-1 min-w-0">

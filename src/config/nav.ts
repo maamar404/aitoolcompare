@@ -17,25 +17,25 @@ export type FooterNav = {
 export const professionDropdown: NavDropdown = {
   label: "By profession",
   items: [
-    { label: "Therapists", href: "/for/therapists" },
     { label: "Real Estate Agents", href: "/for/real-estate-agents" },
     { label: "Teachers", href: "/for/teachers" },
+    { label: "Therapists", href: "/for/therapists" },
   ],
 };
 
 export const taskDropdown: NavDropdown = {
   label: "By task",
   items: [
-    { label: "Progress Notes", href: "/tasks/progress-notes" },
-    { label: "Treatment Plans", href: "/tasks/treatment-plans" },
-    { label: "Session Transcription", href: "/tasks/session-transcription" },
-    { label: "Listing Copywriting", href: "/tasks/listing-copywriting" },
     { label: "Client Emails", href: "/tasks/client-emails" },
-    { label: "Market Analysis", href: "/tasks/market-analysis" },
-    { label: "Lesson Planning", href: "/tasks/lesson-planning" },
     { label: "Grading & Feedback", href: "/tasks/grading-feedback" },
-    { label: "Parent Communication", href: "/tasks/parent-communication" },
+    { label: "Lesson Planning", href: "/tasks/lesson-planning" },
+    { label: "Listing Copywriting", href: "/tasks/listing-copywriting" },
+    { label: "Market Analysis", href: "/tasks/market-analysis" },
     { label: "Meeting Summaries", href: "/tasks/meeting-summaries" },
+    { label: "Parent Communication", href: "/tasks/parent-communication" },
+    { label: "Progress Notes", href: "/tasks/progress-notes" },
+    { label: "Session Transcription", href: "/tasks/session-transcription" },
+    { label: "Treatment Plans", href: "/tasks/treatment-plans" },
   ],
 };
 

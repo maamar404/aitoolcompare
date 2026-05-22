@@ -13,7 +13,7 @@ export function PopularTools() {
       aria-labelledby="popular-tools-heading"
       className="border-t border-border bg-bg-subtle py-16 md:py-20"
     >
-      <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex items-end justify-between gap-4">
           <div className="max-w-lg">
             <h2
@@ -46,9 +46,9 @@ export function PopularTools() {
                   <Image
                     src={tool.logo_url}
                     alt={`${tool.name} logo`}
-                    width={32}
-                    height={32}
-                    className="h-auto max-h-7 w-auto max-w-8 object-contain"
+                    width={28}
+                    height={28}
+                    className="object-contain"
                     loading="lazy"
                   />
                 </div>

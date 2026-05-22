@@ -228,7 +228,7 @@ export function ToolsGrid({ tools, categories, professions }: Props) {
                     alt={`${tool.name} logo`}
                     width={36}
                     height={36}
-                    className="h-auto max-h-8 w-auto max-w-9 object-contain"
+                    className="object-contain"
                     loading="lazy"
                   />
                 </div>

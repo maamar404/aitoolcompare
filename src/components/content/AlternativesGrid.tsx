@@ -35,9 +35,9 @@ export function AlternativesGrid({ toolSlugs }: Props) {
                   <Image
                     src={tool.logo_url}
                     alt={`${tool.name} logo`}
-                    width={32}
-                    height={32}
-                    className="h-auto max-h-7 w-auto max-w-[32px] object-contain"
+                    width={28}
+                    height={28}
+                    className="object-contain"
                   />
                 </div>
                 <div>

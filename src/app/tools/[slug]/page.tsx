@@ -148,9 +148,9 @@ export default async function ToolProfilePage({
               <Image
                 src={tool.logo_url}
                 alt={`${tool.name} logo`}
-                width={48}
-                height={48}
-                className="h-auto max-h-10 w-auto max-w-12 object-contain"
+                width={40}
+                height={40}
+                className="object-contain"
                 priority
               />
             </div>
@@ -641,7 +641,7 @@ function AlternativeCard({ tool }: { tool: Tool }) {
             alt={`${tool.name} logo`}
             width={28}
             height={28}
-            className="h-auto max-h-6 w-auto max-w-7 object-contain"
+            className="object-contain"
           />
         </div>
         <div className="flex-1 min-w-0">

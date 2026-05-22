@@ -260,7 +260,7 @@ export default async function PillarPage({
               All tools we reviewed
             </h2>
             <div className="overflow-x-auto rounded-lg border border-border">
-              <table className="w-full min-w-[560px] text-sm">
+              <table className="w-full min-w-140 text-sm">
                 <thead className="bg-bg-subtle">
                   <tr className="border-b border-border">
                     <th className="px-4 py-3 text-left font-semibold text-text">
@@ -298,7 +298,7 @@ export default async function PillarPage({
                                 alt={`${tool.name} logo`}
                                 width={24}
                                 height={24}
-                                className="h-auto max-h-6 w-auto max-w-[24px] object-contain"
+                                className="object-contain"
                               />
                             </div>
                             <div>
@@ -440,7 +440,7 @@ function ToolWinnerCard({
             alt={`${tool.name} logo`}
             width={32}
             height={32}
-            className="h-auto max-h-7 w-auto max-w-[32px] object-contain"
+            className="object-contain"
             priority={rank === 1}
           />
         </div>

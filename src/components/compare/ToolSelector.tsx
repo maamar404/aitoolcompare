@@ -48,7 +48,7 @@ export function ToolSelector({ label, tools, value, disabledSlug, onChange }: Pr
                   alt=""
                   width={24}
                   height={24}
-                  className="h-auto max-h-6 w-auto max-w-6 object-contain"
+                  className="object-contain"
                 />
               </span>
               <span className="truncate text-text">{selected.name}</span>
@@ -99,7 +99,7 @@ export function ToolSelector({ label, tools, value, disabledSlug, onChange }: Pr
                         alt=""
                         width={20}
                         height={20}
-                        className="h-auto max-h-5 w-auto max-w-5 object-contain"
+                        className="object-contain"
                       />
                     </span>
                     <span className="truncate">{tool.name}</span>

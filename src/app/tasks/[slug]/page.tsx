@@ -244,7 +244,7 @@ function TaskToolCard({
               alt={`${tool.name} logo`}
               width={40}
               height={40}
-              className="h-auto max-h-8 w-auto max-w-10 object-contain"
+              className="object-contain"
             />
           </div>
           <span className="text-xs font-bold text-accent">#{rank}</span>

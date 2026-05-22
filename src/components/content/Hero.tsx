@@ -14,9 +14,9 @@ export function Hero({ toolSlug }: Props) {
         <Image
           src={tool.logo_url}
           alt={`${tool.name} logo`}
-          width={80}
-          height={80}
-          className="h-auto max-h-16 w-auto max-w-[80px] object-contain"
+          width={64}
+          height={64}
+          className="object-contain"
           priority
         />
       </div>

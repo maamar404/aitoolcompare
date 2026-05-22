@@ -28,7 +28,7 @@ export function ComparisonHero({ toolA, toolB, verdictOneLiner }: Props) {
           alt={`${tool.name} logo`}
           width={48}
           height={48}
-          className="h-auto max-h-12 w-auto max-w-12 object-contain"
+          className="object-contain"
           priority={side === "a"}
         />
       </div>

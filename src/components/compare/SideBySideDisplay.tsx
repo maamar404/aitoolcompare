@@ -113,7 +113,7 @@ export function ToolColumn({ tool }: { tool: Tool }) {
             alt=""
             width={36}
             height={36}
-            className="h-auto max-h-9 w-auto max-w-9 object-contain"
+            className="object-contain"
           />
         </span>
         <div className="min-w-0">

@@ -8,11 +8,9 @@ import { getAllMdx, getMdxBySlug } from "@/lib/mdx";
 import { buildArticleSchema, buildCanonicalUrl, buildOgImageUrl } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { mdxComponents } from "@/components/content/MdxComponents";
-import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/layout/Container";
-import { NewsletterCta } from "@/components/home/NewsletterCta";
 import type { BlogFrontmatter } from "@/types";
 
 type Params = { slug: string };
@@ -117,11 +115,8 @@ export default async function BlogPostPage({
 
   const articleSchema = buildArticleSchema(frontmatter);
 
-  // Pre-wire NewsletterCta so MDX can render it without props
   const components = {
     ...mdxComponents,
-    AffiliateDisclosure,
-    NewsletterCta,
   };
 
   return (
@@ -183,7 +178,7 @@ export default async function BlogPostPage({
       {/* ── Cover image ──────────────────────────────────────────────────── */}
       {frontmatter.cover_image && (
         <Container className="pt-10">
-          <div className="mx-auto max-w-prose overflow-hidden rounded-xl border border-border">
+          <div className="mx-auto max-w-prose overflow-hidden border border-border">
             <Image
               src={frontmatter.cover_image}
               alt={frontmatter.cover_image_alt ?? frontmatter.title}
@@ -206,10 +201,6 @@ export default async function BlogPostPage({
           >
             <MDXRemote source={content} components={components} />
 
-            {/* Disclosure only if the post has affiliate links */}
-            <div className="mt-12">
-              <AffiliateDisclosure />
-            </div>
           </article>
 
           {/* Sidebar: related posts */}
@@ -249,10 +240,6 @@ export default async function BlogPostPage({
           </div>
         )}
 
-        {/* ── Newsletter CTA (server-rendered fallback below article) ─── */}
-        <div className="mt-16 border-t border-border pt-14">
-          <NewsletterCta />
-        </div>
       </Container>
     </>
   );
@@ -270,7 +257,7 @@ function RelatedPostCard({
   return (
     <Link
       href={`/blog/${slug}`}
-      className="group flex flex-col gap-2 rounded-xl border border-border bg-bg-subtle p-4 transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      className="group flex flex-col gap-2 border border-border bg-bg-subtle p-4 transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     >
       <div className="flex flex-wrap gap-1.5">
         {frontmatter.tags.slice(0, 1).map((tag) => (

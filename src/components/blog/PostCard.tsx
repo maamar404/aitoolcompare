@@ -13,7 +13,7 @@ export function PostCard({ slug, frontmatter, content }: Props) {
   const readStats = readingTime(content);
 
   return (
-    <article className="group flex flex-col rounded-xl border border-border bg-bg-subtle overflow-hidden transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted">
+    <article className="group flex flex-col border border-border bg-bg-subtle overflow-hidden transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted">
       {/* Cover image */}
       {frontmatter.cover_image && (
         <Link href={`/blog/${slug}`} tabIndex={-1} aria-hidden="true">

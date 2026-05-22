@@ -15,8 +15,7 @@ export function NewsletterCta() {
             Get new reviews in your inbox
           </h2>
           <p className="mt-3 text-base text-text-muted">
-            We publish 2–4 new reviews a month. No vendor deals. No AI hype. Just honest
-            assessments.
+            Stay updated on the latest AI tools for your profession. No vendor deals. No AI hype. Just honest assessments.
           </p>
           <div className="mt-8">
             <NewsletterSignup />

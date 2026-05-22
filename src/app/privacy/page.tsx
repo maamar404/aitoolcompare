@@ -11,7 +11,6 @@ import { mdxComponents } from "@/components/content/MdxComponents";
 const rows = [
   { data: "Email address (newsletter)", purpose: "Send new review notifications", retention: "Until you unsubscribe" },
   { data: "Contact form submissions", purpose: "Respond to your inquiry", retention: "12 months" },
-  { data: "Affiliate click logs", purpose: "Internal revenue reporting", retention: "24 months" },
 ];
 
 function DataTable() {

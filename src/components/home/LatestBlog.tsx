@@ -41,7 +41,7 @@ export function LatestBlog() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group flex flex-col rounded-xl border border-border bg-bg-subtle overflow-hidden transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="group flex flex-col border border-border bg-bg-subtle overflow-hidden transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               {post.frontmatter.cover_image && (
                 <div className="aspect-video w-full overflow-hidden bg-bg-muted">

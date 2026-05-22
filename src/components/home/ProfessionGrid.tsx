@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getPublishedProfessions } from "@/data/professions";
 import { getToolsByProfession } from "@/lib/tools";
 
+
 const PROFESSION_ICONS: Record<string, () => React.ReactElement> = {
   therapists: TherapistIcon,
   "real-estate-agents": HouseIcon,
@@ -15,17 +16,25 @@ export function ProfessionGrid() {
   return (
     <section aria-labelledby="professions-heading" className="py-16 md:py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-xl">
-          <h2
-            id="professions-heading"
-            className="text-3xl font-semibold tracking-tight text-text"
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <div className="max-w-lg">
+            <h2
+              id="professions-heading"
+              className="text-3xl font-semibold tracking-tight text-text"
+            >
+              Reviews built for your profession
+            </h2>
+            <p className="mt-3 text-base text-text-muted">
+              General AI rankings don&apos;t account for HIPAA compliance, MLS
+              integrations, or FERPA requirements. We do.
+            </p>
+          </div>
+          <Link
+            href="/for"
+            className="shrink-0 text-sm font-semibold text-accent transition-colors duration-150 hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
-            Reviews built for your profession
-          </h2>
-          <p className="mt-3 text-base text-text-muted">
-            General AI rankings don&apos;t account for HIPAA compliance, MLS
-            integrations, or FERPA requirements. We do.
-          </p>
+            All professions →
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">

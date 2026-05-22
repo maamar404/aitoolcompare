@@ -39,15 +39,15 @@ export function Hero() {
             <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-text-subtle">
               <span className="flex items-center gap-1.5">
                 <CheckMark />
-                No vendor sponsorships
+                Honest, independent reviews
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckMark />
-                In-depth independent research
+                Real pros, cons &amp; pricing
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckMark />
-                Affiliate links disclosed
+                Built for your profession
               </span>
             </div>
           </div>

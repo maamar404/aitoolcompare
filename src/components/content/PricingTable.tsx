@@ -29,12 +29,12 @@ export function PricingTable({ toolSlug }: Props) {
             key={tier.name}
             className={`relative flex flex-col rounded-lg border p-5 ${
               tier.is_recommended
-                ? "border-accent bg-accent-bg"
+                ? "border-accent bg-accent-bg pt-9"
                 : "border-border bg-bg-subtle"
             }`}
           >
             {tier.is_recommended && (
-              <span className="absolute -top-3 left-4 rounded-full bg-accent px-3 py-0.5 text-xs font-semibold text-white">
+              <span className="absolute top-0 left-0 w-full flex items-center justify-center rounded-t-lg bg-accent py-1.5 text-xs font-semibold text-white">
                 Most popular
               </span>
             )}

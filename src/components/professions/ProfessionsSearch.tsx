@@ -70,7 +70,7 @@ export function ProfessionsSearch({ professions }: Props) {
                 {prof.hero_image_url ? (
                   <Image
                     src={prof.hero_image_url}
-                    alt={`${prof.name_plural} banner`}
+                    alt={prof.hero_image_alt ?? `${prof.name_plural} banner`}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

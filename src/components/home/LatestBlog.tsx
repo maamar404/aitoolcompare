@@ -47,7 +47,7 @@ export function LatestBlog() {
                 <div className="aspect-video w-full overflow-hidden bg-bg-muted">
                   <Image
                     src={post.frontmatter.cover_image}
-                    alt=""
+                    alt={post.frontmatter.cover_image_alt ?? post.frontmatter.title}
                     width={640}
                     height={360}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

@@ -20,7 +20,7 @@ export function PostCard({ slug, frontmatter, content }: Props) {
           <div className="aspect-video w-full overflow-hidden bg-bg-muted">
             <Image
               src={frontmatter.cover_image}
-              alt=""
+              alt={frontmatter.cover_image_alt ?? frontmatter.title}
               width={640}
               height={360}
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

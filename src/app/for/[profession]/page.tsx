@@ -190,7 +190,7 @@ export default async function PillarPage({
           <div className="mx-auto w-4/5">
             <Image
               src={prof.hero_image_url}
-              alt={`${prof.name_plural} using AI tools`}
+              alt={prof.hero_image_alt ?? `${prof.name_plural} using AI tools`}
               width={1280}
               height={480}
               className="w-full object-cover"

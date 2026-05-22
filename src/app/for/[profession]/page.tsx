@@ -185,6 +185,19 @@ export default async function PillarPage({
             </div>
           </div>
         </Container>
+        {/* Banner image — 80% width, centered */}
+        {prof.hero_image_url && (
+          <div className="mx-auto w-4/5">
+            <Image
+              src={prof.hero_image_url}
+              alt={`${prof.name_plural} using AI tools`}
+              width={1280}
+              height={480}
+              className="w-full object-cover"
+              priority
+            />
+          </div>
+        )}
       </div>
 
       <Container className="py-12 md:py-16">

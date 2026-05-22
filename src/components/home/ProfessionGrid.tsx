@@ -14,7 +14,7 @@ export function ProfessionGrid() {
 
   return (
     <section aria-labelledby="professions-heading" className="py-16 md:py-20">
-      <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 max-w-xl">
           <h2
             id="professions-heading"
@@ -28,7 +28,7 @@ export function ProfessionGrid() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
           {professions.map((prof) => {
             const tools = getToolsByProfession(prof.slug);
             const Icon = PROFESSION_ICONS[prof.slug] ?? DefaultIcon;
@@ -39,11 +39,11 @@ export function ProfessionGrid() {
                 href={`/for/${prof.slug}`}
                 className="group flex flex-col gap-5 rounded-xl border border-border bg-bg-subtle p-6 transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-bg text-accent">
                   <Icon />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-text group-hover:text-accent transition-colors duration-150">
+                  <h3 className="text-xl font-semibold text-text transition-colors duration-150 group-hover:text-accent">
                     {prof.name_plural}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-text-muted">
@@ -54,9 +54,7 @@ export function ProfessionGrid() {
                   <span className="text-text-subtle">
                     {tools.length} tool{tools.length !== 1 ? "s" : ""} reviewed
                   </span>
-                  <span className="font-semibold text-accent">
-                    Browse →
-                  </span>
+                  <span className="font-semibold text-accent">Browse →</span>
                 </div>
               </Link>
             );

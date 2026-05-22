@@ -28,13 +28,22 @@ type Props = {
 export function ToolSelector({ label, tools, value, disabledSlug, onChange }: Props) {
   const [open, setOpen] = React.useState(false);
   const selected = tools.find((t) => t.slug === value) ?? null;
+  const inputRef = React.useRef<HTMLInputElement>(null);
+
+  function handleOpenChange(next: boolean) {
+    setOpen(next);
+    if (next) {
+      // Defer blur past cmdk's internal focus call
+      setTimeout(() => inputRef.current?.blur(), 0);
+    }
+  }
 
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-sm font-medium uppercase tracking-widest text-text-subtle">
         {label}
       </span>
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover open={open} onOpenChange={handleOpenChange}>
         <PopoverTrigger
           aria-expanded={open}
           aria-label={`Select ${label}`}
@@ -77,7 +86,7 @@ export function ToolSelector({ label, tools, value, disabledSlug, onChange }: Pr
           sideOffset={4}
         >
           <Command>
-            <CommandInput placeholder="Search tools…" />
+            <CommandInput placeholder="Search tools…" ref={inputRef} />
             <CommandList>
               <CommandEmpty>No tools found.</CommandEmpty>
               <CommandGroup>

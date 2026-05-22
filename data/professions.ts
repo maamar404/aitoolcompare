@@ -7,7 +7,7 @@ export const professions: Profession[] = [
     name_plural: "Therapists",
     description:
       "Mental health professionals — including psychotherapists, counsellors, psychologists, and social workers — who need AI tools for clinical documentation, session management, and practice administration.",
-    hero_image_url: "/images/professions/therapists-hero.jpg",
+    hero_image_url: "/images/professions/therapists-hero.webp",
     top_tool_slugs: [],
     task_ids: ["progress-notes", "treatment-plans", "session-transcription", "meeting-summaries"],
     is_published: true,
@@ -18,7 +18,7 @@ export const professions: Profession[] = [
     name_plural: "Real Estate Agents",
     description:
       "Licensed real estate professionals who need AI tools for property listing copywriting, client communication, market analysis, and transaction coordination.",
-    hero_image_url: "/images/professions/real-estate-agents-hero.jpg",
+    hero_image_url: "/images/professions/real-estate-agents-hero.webp",
     top_tool_slugs: [],
     task_ids: ["listing-copywriting", "client-emails", "market-analysis", "meeting-summaries"],
     is_published: true,
@@ -29,7 +29,7 @@ export const professions: Profession[] = [
     name_plural: "Teachers",
     description:
       "K-12 educators who need AI tools for lesson planning, grading, student feedback, and parent communication — without adding to an already stretched workload.",
-    hero_image_url: "/images/professions/teachers-hero.jpg",
+    hero_image_url: "/images/professions/teachers-hero.webp",
     top_tool_slugs: [],
     task_ids: ["lesson-planning", "grading-feedback", "parent-communication", "meeting-summaries"],
     is_published: true,

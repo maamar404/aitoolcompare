@@ -238,12 +238,12 @@ function TaskToolCard({
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
         {/* Logo + rank */}
         <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-center sm:gap-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-bg p-1.5">
+          <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-border bg-bg p-1.5">
             <Image
-              src={tool.logo_url}
+              src={tool.symbol_url ?? tool.logo_url}
               alt={`${tool.name} logo`}
-              width={40}
-              height={40}
+              width={52}
+              height={52}
               className="object-contain"
             />
           </div>

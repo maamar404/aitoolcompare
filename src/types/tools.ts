@@ -33,6 +33,7 @@ export type Tool = {
 
   // Visuals
   logo_url: string;
+  symbol_url?: string;          // compact icon/symbol used in cards and grids
   hero_screenshot_url?: string;
 
   // Links

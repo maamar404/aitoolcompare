@@ -44,7 +44,7 @@ export function ToolSelector({ label, tools, value, disabledSlug, onChange }: Pr
             <>
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-1">
                 <Image
-                  src={selected.logo_url}
+                  src={selected.symbol_url ?? selected.logo_url}
                   alt=""
                   width={24}
                   height={24}
@@ -95,7 +95,7 @@ export function ToolSelector({ label, tools, value, disabledSlug, onChange }: Pr
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-bg p-0.5">
                       <Image
-                        src={tool.logo_url}
+                        src={tool.symbol_url ?? tool.logo_url}
                         alt=""
                         width={20}
                         height={20}

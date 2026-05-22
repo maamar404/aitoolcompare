@@ -292,12 +292,12 @@ export default async function PillarPage({
                       >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border bg-bg p-1">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-border bg-bg p-1">
                               <Image
-                                src={tool.logo_url}
+                                src={tool.symbol_url ?? tool.logo_url}
                                 alt={`${tool.name} logo`}
-                                width={24}
-                                height={24}
+                                width={40}
+                                height={40}
                                 className="object-contain"
                               />
                             </div>
@@ -434,12 +434,12 @@ function ToolWinnerCard({
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-border bg-bg-subtle p-5">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-1.5">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-1">
           <Image
-            src={tool.logo_url}
+            src={tool.symbol_url ?? tool.logo_url}
             alt={`${tool.name} logo`}
-            width={32}
-            height={32}
+            width={48}
+            height={48}
             className="object-contain"
             priority={rank === 1}
           />

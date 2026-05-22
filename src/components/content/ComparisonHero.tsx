@@ -22,12 +22,12 @@ export function ComparisonHero({ toolA, toolB, verdictOneLiner }: Props) {
     side: "a" | "b";
   }) => (
     <div className="flex flex-col items-center gap-3 rounded-xl border border-border bg-bg-subtle p-5 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-lg border border-border bg-bg p-2">
+      <div className="flex h-24 w-24 items-center justify-center rounded-lg border border-border bg-bg p-2">
         <Image
-          src={tool.logo_url}
+          src={tool.symbol_url ?? tool.logo_url}
           alt={`${tool.name} logo`}
-          width={48}
-          height={48}
+          width={72}
+          height={72}
           className="object-contain"
           priority={side === "a"}
         />

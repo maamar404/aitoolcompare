@@ -16,6 +16,7 @@ Beyond note generation, Mentalyc offers Alliance Genie™ — a therapeutic alli
 
 Mentalyc is HIPAA, PHIPA, and SOC 2 Type II certified. Session audio is processed and immediately deleted. It integrates with SimplePractice, TherapyNotes, and Jane App — or works alongside any EHR without requiring a switch.`,
     logo_url: "/images/tools/mentalyc/logo.svg",
+    symbol_url: "/images/tools/mentalyc/symbol/symbol.png",
     website_url: "https://www.mentalyc.com",
     affiliate_slug: "mentalyc",
     category_ids: ["ai-scribe"],
@@ -158,6 +159,7 @@ The pricing model is usage-based at $1 per session, capped at $69/month per prov
 
 Upheal is HIPAA, SOC 2, GDPR, and PHIPA certified. It supports migration from SimplePractice, TherapyNotes, Carepatron, Sessions Health, JaneApp, and Owl Practice.`,
     logo_url: "/images/tools/upheal/logo.svg",
+    symbol_url: "/images/tools/upheal/symbol/symbol.png",
     website_url: "https://www.upheal.io",
     affiliate_slug: "upheal",
     category_ids: ["ai-scribe", "practice-management"],
@@ -295,6 +297,7 @@ The platform bundles an IDX website, Social Studio for automated social media ma
 
 Pricing is custom and quote-based across four tiers (Agent, Team, Broker, Enterprise) — specific prices require a demo request. Lofty serves 70,000+ real estate professionals and positions itself as a single platform replacing the fragmented stack of CRM, website, dialer, and marketing tools most agents maintain separately.`,
     logo_url: "/images/tools/lofty/logo.svg",
+    symbol_url: "/images/tools/lofty/symbol/symbol.png",
     website_url: "https://lofty.com",
     affiliate_slug: "lofty",
     category_ids: ["productivity", "writing-assistant"],
@@ -418,6 +421,7 @@ Add-on tiers layer in social media lead generation (Pro + Leads, from $479/month
 
 There is no free trial or free tier. Pricing is transparent and published, which sets Top Producer apart from competitors that require a demo call for quotes. The platform integrates with Google, Microsoft, and Apple calendars, and captures leads from hundreds of sources via MLS and social channels.`,
     logo_url: "/images/tools/top-producer/logo.png",
+    symbol_url: "/images/tools/top-producer/symbol/symbol.png",
     website_url: "https://topproducer.com",
     affiliate_slug: "top-producer",
     category_ids: ["productivity", "research-analysis"],
@@ -563,6 +567,7 @@ The free tier is permanently available with access to core tools — no time lim
 
 MagicSchool is FERPA, COPPA, SOC 2, and GDPR compliant, and carries Common Sense Privacy certification. Built-in safeguards prevent PII leaks in student-facing tools. It exports directly to Google Docs, Slides, Google Classroom, and Microsoft Office.`,
     logo_url: "/images/tools/magicschool/logo.png",
+    symbol_url: "/images/tools/magicschool/symbol/symbol.png",
     website_url: "https://www.magicschool.ai",
     affiliate_slug: "magicschool",
     category_ids: ["writing-assistant", "productivity"],
@@ -693,6 +698,7 @@ Key capabilities include AI-generated presentations, quiz creation with answer k
 
 The free tier (Educator Free) provides unlimited access to 20+ AI tools with no time limit. Paid tiers (Premium and Intelligence) target schools and districts with custom pricing, adding 35+ tools, turbo language models, admin dashboards, custom data privacy agreements, curriculum intelligence, and pacing/scope alignment. Brisk is FERPA, COPPA, SOC 2, ESSA, and GDPR compliant.`,
     logo_url: "/images/tools/brisk-teaching/logo.webp",
+    symbol_url: "/images/tools/brisk-teaching/symbol/symbol.png",
     website_url: "https://www.briskteaching.com",
     affiliate_slug: "brisk-teaching",
     category_ids: ["writing-assistant", "productivity"],

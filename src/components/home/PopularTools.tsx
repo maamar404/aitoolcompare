@@ -42,12 +42,12 @@ export function PopularTools() {
             >
               {/* Header row */}
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-subtle p-1.5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-subtle p-1">
                   <Image
-                    src={tool.logo_url}
+                    src={tool.symbol_url ?? tool.logo_url}
                     alt={`${tool.name} logo`}
-                    width={28}
-                    height={28}
+                    width={48}
+                    height={48}
                     className="object-contain"
                     loading="lazy"
                   />

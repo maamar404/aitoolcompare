@@ -10,12 +10,12 @@ export function Hero({ toolSlug }: Props) {
 
   return (
     <div className="not-prose mb-10 flex flex-col gap-6 rounded-xl border border-border bg-bg-subtle p-6 md:flex-row md:items-start md:gap-8">
-      <div className="flex shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-3 md:h-24 md:w-24">
+      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-2 md:h-28 md:w-28">
         <Image
-          src={tool.logo_url}
+          src={tool.symbol_url ?? tool.logo_url}
           alt={`${tool.name} logo`}
-          width={64}
-          height={64}
+          width={96}
+          height={96}
           className="object-contain"
           priority
         />

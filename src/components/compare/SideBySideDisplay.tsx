@@ -107,12 +107,12 @@ export function ToolColumn({ tool }: { tool: Tool }) {
     <div className="flex flex-col gap-5 rounded-2xl border border-border bg-bg p-5">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle p-1.5">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle p-1.5">
           <Image
-            src={tool.logo_url}
+            src={tool.symbol_url ?? tool.logo_url}
             alt=""
-            width={36}
-            height={36}
+            width={52}
+            height={52}
             className="object-contain"
           />
         </span>
@@ -224,13 +224,13 @@ export function SideBySideDisplay({ toolA, toolB }: Props) {
                 <th className="w-[28%] border-r border-border px-3 py-3 md:px-4" />
                 <th className="w-[36%] border-r border-border px-3 py-3 text-left md:px-4">
                   <div className="flex items-center gap-2">
-                    <Image src={toolA.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+                    <Image src={toolA.symbol_url ?? toolA.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
                     <span className="truncate text-sm font-semibold text-text">{toolA.name}</span>
                   </div>
                 </th>
                 <th className="w-[36%] px-3 py-3 text-left md:px-4">
                   <div className="flex items-center gap-2">
-                    <Image src={toolB.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+                    <Image src={toolB.symbol_url ?? toolB.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
                     <span className="truncate text-sm font-semibold text-text">{toolB.name}</span>
                   </div>
                 </th>

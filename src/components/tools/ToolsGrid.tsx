@@ -222,12 +222,12 @@ export function ToolsGrid({ tools, categories, professions }: Props) {
             >
               {/* Header */}
               <div className="flex items-start gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle p-1.5">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-subtle p-1.5">
                   <Image
-                    src={tool.logo_url}
+                    src={tool.symbol_url ?? tool.logo_url}
                     alt={`${tool.name} logo`}
-                    width={36}
-                    height={36}
+                    width={52}
+                    height={52}
                     className="object-contain"
                     loading="lazy"
                   />

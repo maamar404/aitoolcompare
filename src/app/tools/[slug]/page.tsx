@@ -144,12 +144,12 @@ export default async function ToolProfilePage({
         <Container className="py-10 md:py-14">
           <Breadcrumbs items={breadcrumbs} />
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-bg p-2">
+            <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-border bg-bg p-2">
               <Image
-                src={tool.logo_url}
+                src={tool.symbol_url ?? tool.logo_url}
                 alt={`${tool.name} logo`}
-                width={40}
-                height={40}
+                width={72}
+                height={72}
                 className="object-contain"
                 priority
               />
@@ -635,12 +635,12 @@ function AlternativeCard({ tool }: { tool: Tool }) {
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-border bg-bg-subtle p-5">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-1.5">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-1">
           <Image
-            src={tool.logo_url}
+            src={tool.symbol_url ?? tool.logo_url}
             alt={`${tool.name} logo`}
-            width={28}
-            height={28}
+            width={48}
+            height={48}
             className="object-contain"
           />
         </div>

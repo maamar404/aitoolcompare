@@ -221,16 +221,20 @@ export function SideBySideDisplay({ toolA, toolB }: Props) {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-border bg-bg-subtle">
-                <th className="w-[28%] border-r border-border px-3 py-3 md:px-4" />
-                <th className="w-[36%] border-r border-border px-3 py-3 text-left md:px-4">
-                  <div className="flex items-center gap-2">
-                    <Image src={toolA.symbol_url ?? toolA.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+                <th className="w-[28%] border-r border-border px-3 py-4 md:px-4" />
+                <th className="w-[36%] border-r border-border px-3 py-4 text-left md:px-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-1">
+                      <Image src={toolA.symbol_url ?? toolA.logo_url} alt="" width={32} height={32} className="object-contain" />
+                    </span>
                     <span className="truncate text-sm font-semibold text-text">{toolA.name}</span>
                   </div>
                 </th>
-                <th className="w-[36%] px-3 py-3 text-left md:px-4">
-                  <div className="flex items-center gap-2">
-                    <Image src={toolB.symbol_url ?? toolB.logo_url} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+                <th className="w-[36%] px-3 py-4 text-left md:px-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg p-1">
+                      <Image src={toolB.symbol_url ?? toolB.logo_url} alt="" width={32} height={32} className="object-contain" />
+                    </span>
                     <span className="truncate text-sm font-semibold text-text">{toolB.name}</span>
                   </div>
                 </th>

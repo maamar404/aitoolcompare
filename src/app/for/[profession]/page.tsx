@@ -13,6 +13,9 @@ import { mdxComponents } from "@/components/content/MdxComponents";
 import { AffiliateCTA } from "@/components/content/AffiliateCTA";
 import { AffiliateDisclosure } from "@/components/content/AffiliateDisclosure";
 import { CompareTable } from "@/components/content/CompareTable";
+import { ToolSummaryCard } from "@/components/content/ToolSummaryCard";
+import { PricingGuideTable } from "@/components/content/PricingGuideTable";
+import { ComplianceGuideTable } from "@/components/content/ComplianceGuideTable";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqSchema } from "@/components/seo/FaqSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -154,6 +157,9 @@ export default async function PillarPage({
     AffiliateCTA,
     AffiliateDisclosure,
     CompareTable,
+    ToolSummaryCard,
+    PricingGuideTable,
+    ComplianceGuideTable,
   };
 
   return (
@@ -407,7 +413,8 @@ export default async function PillarPage({
               >
                 Buyer&apos;s guide
               </h2>
-              <div className="mx-auto max-w-prose">
+              {/* Prose content flows at max-prose width; ToolSummaryCards use not-prose to break out */}
+              <div className="mx-auto max-w-3xl">
                 <MDXRemote
                   source={pillarContent}
                   components={mdxComponentsWithExtras}

@@ -1,7 +1,13 @@
+import { getAllTools } from "@/lib/tools";
+import { getPublishedProfessions } from "@/data/professions";
+
 export function TrustBlock() {
+  const toolCount = getAllTools().length;
+  const professionCount = getPublishedProfessions().length;
+
   const stats = [
-    { value: "6", label: "tools reviewed at launch" },
-    { value: "3", label: "professions covered" },
+    { value: String(toolCount), label: "tools reviewed" },
+    { value: String(professionCount), label: "professions covered" },
     { value: "0", label: "vendor-paid placements" },
     { value: "100%", label: "independent research" },
   ];

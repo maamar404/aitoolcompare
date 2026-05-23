@@ -45,6 +45,17 @@ export function getAlternatives(slug: string, count = 3): Tool[] {
   const source = tools.find((t) => t.slug === slug);
   if (!source) throw new Error(`Tool not found: "${slug}"`);
 
+  const sharedCategoryScore = (t: Tool) =>
+    t.category_ids.filter((id) => source.category_ids.includes(id)).length;
+
+  const sharedTaskScore = (t: Tool) =>
+    t.task_ids.filter((id) => source.task_ids.includes(id)).length;
+
+  const sharedProfessionScore = (t: Tool) =>
+    t.primary_profession_ids.filter((id) =>
+      source.primary_profession_ids.includes(id),
+    ).length;
+
   return tools
     .filter(
       (t) =>
@@ -54,5 +65,22 @@ export function getAlternatives(slug: string, count = 3): Tool[] {
           source.primary_profession_ids.includes(id),
         ),
     )
-    .slice(0, count);
+    .map((t) => ({
+      tool: t,
+      // Score by shared categories (most important), then tasks, then profession
+      score:
+        sharedCategoryScore(t) * 10 +
+        sharedTaskScore(t) * 3 +
+        sharedProfessionScore(t),
+    }))
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      // Tiebreak: prefer tools with a rating closer to the source
+      return (
+        Math.abs(a.tool.rating - source.rating) -
+        Math.abs(b.tool.rating - source.rating)
+      );
+    })
+    .slice(0, count)
+    .map(({ tool }) => tool);
 }

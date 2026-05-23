@@ -663,6 +663,138 @@ Scribeberry is HIPAA and PIPEDA compliant, SOC 2 Type II certified, and regional
   },
 
   {
+    slug: "freed-ai",
+    name: "Freed AI",
+    tagline: "Ambient AI scribe — listen, transcribe, and draft notes in under two minutes.",
+    description_short:
+      "Freed AI is a HIPAA-compliant, SOC 2 certified ambient AI scribe used by 26,000+ clinicians that generates notes in 40–60 seconds, learns each clinician's style over time, and works across any specialty — with plans from $39/month.",
+    description_long: `Freed AI is an ambient clinical documentation tool founded in 2022 by former Meta engineers Erez Druk and Andrey Bannikov, and backed by $34 million in funding including a $30 million Series A led by Sequoia Capital. The platform captures live session audio — in-person, telehealth, or phone — and generates structured clinical notes in 40–60 seconds. It is used by 26,000+ clinicians across 1,300+ clinics and has processed nearly 3 million patient visits per month.
+
+The platform's self-learning AI observes how each clinician edits its generated notes and adapts future outputs to match individual documentation preferences — reducing the editing burden over time. Freed supports custom templates, specialty-specific pre-built formats, patient instruction letters, referral letters, ICD-10 and CPT code suggestions, and E/M level generation. A Chrome extension enables one-click note transfer to any web-based EHR; native EHR push is available on the Premier plan.
+
+Freed is HIPAA-compliant and SOC 2 Type I and Type II certified. All data is stored on US-based Microsoft Azure infrastructure under a HIPAA BAA. Audio is automatically deleted after note completion; AI is trained only on de-identified notes, never on patient PHI. While Freed works across all specialties, its note formats are primarily SOAP-based — therapists who require DAP, BIRP, or other psychotherapy-specific formats will find fewer native options than mental-health-focused competitors.`,
+    logo_url: "/images/tools/freed-ai/logo.svg",
+    symbol_url: "/images/tools/freed-ai/symbol/symbol.png",
+    website_url: "https://www.getfreed.ai",
+    affiliate_slug: undefined,
+    category_ids: ["ai-scribe"],
+    primary_profession_ids: ["therapists"],
+    task_ids: ["progress-notes", "session-transcription", "treatment-plans"],
+    founded_year: 2022,
+    hq_location: "Santa Rosa, CA",
+    is_hipaa_compliant: true,
+    hipaa_baa_available: true,
+    is_soc2_compliant: true,
+    trains_on_user_data: false,
+    has_free_tier: false,
+    has_free_trial: true,
+    trial_days: 7,
+    starting_price_usd: 39,
+    pricing_model: "tiered",
+    pricing_tiers: [
+      {
+        name: "Starter",
+        monthly_usd: 39,
+        per_unit_label: "per month",
+        features: [
+          "40 notes per month",
+          "Custom templates",
+          "Patient instruction letters",
+          "7-day free trial",
+          "HIPAA BAA included",
+        ],
+      },
+      {
+        name: "Core",
+        monthly_usd: 79,
+        per_unit_label: "per month",
+        features: [
+          "Unlimited notes",
+          "Self-learning AI (adapts to your style)",
+          "ICD-10 and CPT code suggestions",
+          "Referral letter generation",
+          "All Starter features",
+        ],
+        is_recommended: true,
+      },
+      {
+        name: "Premier",
+        monthly_usd: 119,
+        annual_usd: 104,
+        per_unit_label: "per month",
+        features: [
+          "All Core features",
+          "Native EHR push integration",
+          "E/M level coding",
+          "Priority support",
+        ],
+      },
+      {
+        name: "Groups",
+        monthly_usd: null,
+        per_unit_label: "Custom — contact for pricing",
+        features: [
+          "All Premier features",
+          "Clinic and health system deployment",
+          "Dedicated account management",
+          "Custom integrations",
+        ],
+      },
+    ],
+    key_features: [
+      "Ambient AI listening — live in-person, telehealth, phone, or uploaded audio",
+      "Notes generated in 40–60 seconds from session audio",
+      "Self-learning AI that adapts to individual clinician documentation style over time",
+      "ICD-10, CPT, and E/M code generation",
+      "Patient instruction and referral letter generation",
+      "Chrome extension for one-click note transfer to any web-based EHR",
+      "SOC 2 Type I and II certified — audio deleted after note completion, no PHI used for training",
+    ],
+    integrations: [
+      { name: "Chrome Extension (any EHR)", type: "api", notes: "Works with any web-based EHR via browser extension" },
+      { name: "Native EHR Push", type: "native", notes: "Premier plan only" },
+    ],
+    platforms: ["web", "ios", "android"],
+    user_count: "26,000+",
+    ratings: {
+      ease_of_use: 4.7,
+      feature_depth: 4.0,
+      value_for_money: 4.1,
+      compliance_security: 4.5,
+      support_reliability: 4.2,
+    },
+    rating: computeRating({ ease_of_use: 4.7, feature_depth: 4.0, value_for_money: 4.1, compliance_security: 4.5, support_reliability: 4.2 }),
+    pros: [
+      "Fastest onboarding in the category — under 5 minutes, works immediately without configuration",
+      "Self-learning AI adapts to individual documentation style, reducing editing burden over time",
+      "Notes generated in 40–60 seconds — the fastest turnaround in the therapist AI scribe segment",
+      "SOC 2 Type I and II certified with automatic audio deletion after note completion",
+      "Backed by Sequoia Capital — stronger long-term product stability than bootstrapped competitors",
+    ],
+    cons: [
+      "Primarily SOAP-based formats — DAP, BIRP, and other therapy-specific formats not native",
+      "EHR push integration requires the $104–119/month Premier plan",
+      "Note cap of 40/month on the $39 Starter plan — unlimited requires $79/month Core",
+      "General multi-specialty tool — less therapy-specific depth than Mentalyc, Berries, or Supanote AI",
+    ],
+    best_for: [
+      "Therapists who prioritize documentation speed and minimal setup friction",
+      "Clinicians who want an AI that learns and adapts to their note style over time",
+      "Practices that see a mix of therapy and general clinical visits requiring a single documentation tool",
+    ],
+    not_for: [
+      "Therapists who require DAP, BIRP, or other psychotherapy-specific note formats natively",
+      "Practices that need EHR push integration without paying $104–119/month for the Premier plan",
+    ],
+    verdict_short:
+      "The fastest and easiest AI scribe to set up in the category, with a self-learning engine that genuinely improves over time — but its SOAP-focused formats and general-purpose positioning make it a weaker fit for therapists who need psychotherapy-specific note structures.",
+    last_reviewed_at: "2026-05-23",
+    last_data_updated_at: "2026-05-23",
+    is_published: true,
+    affiliate_program_status: "none",
+  },
+
+  {
     slug: "eleos-health",
     name: "Eleos Health",
     tagline: "AI documentation and clinical insights for behavioral health organizations.",

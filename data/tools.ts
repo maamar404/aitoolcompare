@@ -2046,6 +2046,140 @@ Structurely was acquired by CapStone Holdings in January 2026. Pricing is usage-
     affiliate_program_status: "none",
   },
 
+  {
+    slug: "real-geeks",
+    name: "Real Geeks",
+    tagline: "All-in-one IDX website, CRM, and AI lead follow-up for real estate agents.",
+    description_short:
+      "Real Geeks is an all-in-one real estate platform combining an SEO-optimised IDX website, a built-in CRM, a dialer, and Geek AI — an assistant that auto-engages every new lead via SMS within 2 minutes of sign-up.",
+    description_long: `Real Geeks was founded in 2007 by real estate agent Jeff McCarthy and developer Kevin McCarthy, and acquired by Fidelity National Financial in 2017. It serves 8,000+ active agents across four tiers (Establish, Grow, Expand, Conquer) with an IDX website, Lead Manager CRM, built-in dialer, and Marketing Studio included on all plans.
+
+The platform's core SEO advantage is its IDX website architecture, which syncs MLS listings every 15 minutes and has a track record of ranking organically for neighborhood and property search terms — reducing dependence on paid ad spend for lead generation. Lead capture is built into every page through forced registration on property search, home valuation tools (EstateIQ), and neighborhood market report pages.
+
+Geek AI is Real Geeks' AI follow-up assistant. It fires its first text to a new lead 2 minutes after sign-up, runs 24/7 SMS conversations with natural language responses, identifies the moment a lead is ready for human contact, and logs all activity to the CRM. Geek AI is included on the Grow, Expand, and Conquer plans; it is an add-on on Establish. A Lead Guarantee — a minimum monthly lead volume commitment — is available on Expand and Conquer plans with managed ad spend.`,
+    logo_url: "/images/tools/real-geeks/logo.png",
+    symbol_url: "/images/tools/real-geeks/symbol/symbol.png",
+    website_url: "https://www.realgeeks.com",
+    affiliate_slug: undefined,
+    category_ids: ["lead-generation", "crm"],
+    primary_profession_ids: ["real-estate-agents"],
+    task_ids: ["client-emails", "market-analysis", "listing-copywriting"],
+    is_hipaa_compliant: false,
+    hipaa_baa_available: false,
+    is_soc2_compliant: false,
+    trains_on_user_data: false,
+    has_free_tier: false,
+    has_free_trial: false,
+    starting_price_usd: null,
+    pricing_model: "tiered",
+    pricing_tiers: [
+      {
+        name: "Establish",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — contact sales (reported ~$299–$399/mo)",
+        features: [
+          "IDX website with MLS sync every 15 minutes",
+          "Lead Manager CRM",
+          "Built-in dialer",
+          "Marketing Studio (email drip, SMS autoresponders)",
+          "2 CRM users included ($25/mo per additional user)",
+          "Geek AI available as add-on",
+        ],
+      },
+      {
+        name: "Grow",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — contact sales (reported ~$599/mo)",
+        features: [
+          "Everything in Establish",
+          "Geek AI included",
+          "3 CRM users included",
+          "MoveTo branded client mobile app",
+        ],
+        is_recommended: true,
+      },
+      {
+        name: "Expand",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — contact sales (reported ~$999/mo)",
+        features: [
+          "Everything in Grow",
+          "5 CRM users included",
+          "Lead Guarantee (minimum monthly lead volume from managed ad spend)",
+        ],
+      },
+      {
+        name: "Conquer",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — contact sales (reported ~$1,599/mo)",
+        features: [
+          "Everything in Expand",
+          "15 CRM users included",
+          "Dedicated Success Manager",
+          "Lead Guarantee",
+        ],
+      },
+    ],
+    key_features: [
+      "IDX website synced to MLS every 15 minutes with proven organic SEO rankings",
+      "Geek AI: auto-engages every new lead via SMS within 2 minutes of sign-up, 24/7",
+      "EstateIQ home valuation tool for seller lead capture built into the website",
+      "Built-in dialer included on all plans — no add-on required",
+      "Lead Guarantee on Expand and Conquer — minimum monthly lead volume commitment",
+      "SEO Fast Track: AI-powered SEO optimisation for IDX websites",
+      "13,000+ agent mastermind community for strategy sharing and support",
+    ],
+    integrations: [
+      { name: "Follow Up Boss", type: "native" },
+      { name: "Wise Agent", type: "native" },
+      { name: "Zapier", type: "zapier" },
+      { name: "BombBomb", type: "native" },
+      { name: "Mojo Dialer", type: "native" },
+      { name: "kvCORE", type: "native", notes: "Via API Nation two-way sync" },
+      { name: "KW Command", type: "native", notes: "Via API Nation two-way sync" },
+      { name: "Google Contacts", type: "api" },
+      { name: "Mailchimp", type: "native" },
+    ],
+    founded_year: 2007,
+    hq_location: "Dallas, TX",
+    user_count: "8,000+",
+    ratings: {
+      ease_of_use: 4.1,
+      feature_depth: 4.2,
+      value_for_money: 3.5,
+      compliance_security: 3.5,
+      support_reliability: 3.8,
+    },
+    rating: computeRating({ ease_of_use: 4.1, feature_depth: 4.2, value_for_money: 3.5, compliance_security: 3.5, support_reliability: 3.8 }),
+    pros: [
+      "IDX website architecture ranks organically for neighborhood and property search — reduces paid ad dependence",
+      "Geek AI fires its first lead text within 2 minutes of sign-up and runs 24/7 — no ISA staff needed for first touch",
+      "Dialer included on all plans — competitors charge extra for calling tools",
+      "All-in-one platform eliminates the website + CRM + marketing stack from separate vendors",
+    ],
+    cons: [
+      "Pricing not publicly listed — requires a sales call; 1-year contract reported with early termination fee",
+      "Geek AI only works on new leads — cannot re-engage an existing cold database",
+      "Only 4 website templates with limited design customisation without developer help",
+      "Geek AI is a company-wide toggle — agents cannot enable or disable it per lead",
+    ],
+    best_for: [
+      "Solo agents and small teams who want one platform instead of a separate website, CRM, and marketing stack",
+      "Agents building an SEO-driven organic lead pipeline alongside or instead of paid ads",
+      "Teams on Expand or Conquer who want a minimum lead volume guarantee with managed ad spend",
+    ],
+    not_for: [
+      "Budget-conscious solo agents — entry pricing around $299–$399/month is steep before ad spend",
+      "Agents who need to run AI follow-up on an existing cold lead database",
+    ],
+    verdict_short:
+      "A proven all-in-one real estate platform where the IDX website's organic SEO performance and 2-minute AI lead response are the genuine differentiators — but opaque pricing, limited website customisation, and a Geek AI that only works on new leads are real constraints.",
+    last_reviewed_at: "2026-05-24",
+    last_data_updated_at: "2026-05-24",
+    is_published: true,
+    affiliate_program_status: "none",
+  },
+
   // ── Teachers ──────────────────────────────────────────────────────────────
 
   {

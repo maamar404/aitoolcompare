@@ -1792,6 +1792,130 @@ Pricing starts at $69/user/month on the Grow plan (with calling billed separatel
     affiliate_program_status: "none",
   },
 
+  {
+    slug: "ylopo",
+    name: "Ylopo",
+    tagline: "AI-powered lead generation and nurture for real estate teams.",
+    description_short:
+      "Ylopo is a real estate marketing platform combining IDX websites, Google and Facebook ad management, and AI-powered lead nurture via SMS and phone — with unlimited seats and no per-agent fees.",
+    description_long: `Ylopo brings lead generation, IDX website, and AI nurture into one platform built exclusively for real estate agents and teams. Its Raiya AI text system responds to new leads within 60 seconds via SMS and runs autonomous 90-day follow-up sequences — claimed 48% response rate. The AI Voice module extends this to outbound phone calls, qualifying leads and transferring them live to agents when they're ready to talk.
+
+The platform generates leads through Google and Bing PPC campaigns, Facebook and Instagram dynamic social ads auto-populated with MLS listings, and Google Local Service Ads. The Seller Suite adds home valuation landing pages targeting homeowners. All lead activity on the IDX website — property views, saved searches, favorites — feeds back into the AI nurture sequences to trigger contextually relevant follow-up.
+
+Ylopo integrates natively with Follow Up Boss, Sierra Interactive, Lofty, and Wise Agent for full two-way data sync, and partially with 15+ other CRMs including KvCORE, CINC, Salesforce, and HubSpot. Pricing is custom and requires a demo — ad spend (Google, Facebook) is budgeted separately on top of the platform fee.`,
+    logo_url: "/images/tools/ylopo/logo.svg",
+    symbol_url: "/images/tools/ylopo/symbol/symbol.png",
+    website_url: "https://www.ylopo.com",
+    affiliate_slug: undefined,
+    category_ids: ["lead-generation", "crm"],
+    primary_profession_ids: ["real-estate-agents"],
+    task_ids: ["client-emails", "market-analysis"],
+    is_hipaa_compliant: false,
+    hipaa_baa_available: false,
+    is_soc2_compliant: false,
+    trains_on_user_data: false,
+    has_free_tier: false,
+    has_free_trial: false,
+    starting_price_usd: null,
+    pricing_model: "custom",
+    pricing_tiers: [
+      {
+        name: "Suite Only",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — demo required",
+        features: [
+          "Branded IDX website with MLS integration",
+          "Seller Suite (AVM home valuation landing pages)",
+          "Open House Tool with automated follow-up",
+          "Buyer Presentation tool",
+          "Dynamic Listing Alerts",
+          "Market Trends reports",
+          "Coaching and training",
+          "Unlimited user seats",
+        ],
+      },
+      {
+        name: "Suite + Managed Marketing",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — demo required",
+        features: [
+          "Everything in Suite Only",
+          "Google and Bing PPC lead generation",
+          "Facebook and Instagram Dynamic Social Ads",
+          "Direct Connect (Google Local Service Ads)",
+          "Ad spend budgeted separately",
+        ],
+        is_recommended: true,
+      },
+      {
+        name: "AI Assistant (add-on)",
+        monthly_usd: null,
+        per_unit_label: "add-on — custom pricing",
+        features: [
+          "Raiya AI Text: sub-60-second SMS response, 90-day autonomous nurture",
+          "AI Voice: 24/7 outbound qualification calls with live agent transfers",
+          "AI Text and AI Voice available separately or together",
+        ],
+      },
+    ],
+    key_features: [
+      "Raiya AI Text: SMS lead response in under 60 seconds with 90-day autonomous follow-up sequences",
+      "AI Voice: automated outbound calls that qualify leads and live-transfer to agents",
+      "Facebook and Instagram Dynamic Social Ads auto-populated with MLS listings",
+      "Google and Bing PPC campaigns with AI-optimized bidding (PPC+ tier)",
+      "Seller Suite with AVM home valuation landing pages targeting homeowners",
+      "IDX website with full MLS integration and behavioral lead tracking",
+      "Unlimited user seats — pricing does not scale per agent",
+    ],
+    integrations: [
+      { name: "Follow Up Boss", type: "native", notes: "Full two-way sync" },
+      { name: "Sierra Interactive", type: "native", notes: "Full two-way sync" },
+      { name: "Lofty", type: "native", notes: "Full two-way sync" },
+      { name: "Wise Agent", type: "native", notes: "Full two-way sync" },
+      { name: "KvCORE", type: "native", notes: "Partial integration" },
+      { name: "CINC", type: "native", notes: "Partial integration" },
+      { name: "Salesforce", type: "native", notes: "Partial integration" },
+      { name: "HubSpot", type: "native", notes: "Partial integration" },
+    ],
+    hq_location: "Santa Monica, CA",
+    ratings: {
+      ease_of_use: 3.8,
+      feature_depth: 4.5,
+      value_for_money: 3.5,
+      compliance_security: 3.0,
+      support_reliability: 4.0,
+    },
+    rating: computeRating({ ease_of_use: 3.8, feature_depth: 4.5, value_for_money: 3.5, compliance_security: 3.0, support_reliability: 4.0 }),
+    pros: [
+      "Raiya AI Text responds to new leads in under 60 seconds and runs 90-day autonomous nurture — no ISA required",
+      "All-in-one: IDX website, lead gen ads, and AI nurture in one platform eliminates multi-vendor complexity",
+      "Unlimited seats means pricing stays flat as the team grows, unlike per-user CRMs",
+      "Seller Suite with home valuation pages included at base tier — many competitors charge extra",
+      "20+ CRM integrations including full two-way sync with Follow Up Boss, Lofty, and Sierra Interactive",
+    ],
+    cons: [
+      "Pricing is not publicly listed — requires a demo, making budget planning difficult",
+      "Ad spend (Google, Facebook) is a separate budget on top of the platform fee — total cost has multiple components",
+      "AI Assistant (Raiya Text + Voice) costs extra beyond the base suite — the headline AI features are an add-on",
+      "No free trial — significant financial commitment before evaluating fit",
+    ],
+    best_for: [
+      "Real estate teams with dedicated ad budgets who want Google, Facebook, and AI nurture managed in one place",
+      "Agents prioritising speed-to-lead who can't always respond immediately to new inquiries",
+      "Growing teams where unlimited-seat pricing becomes more cost-effective than per-user CRMs",
+    ],
+    not_for: [
+      "Solo agents on tight budgets — platform fee plus separate ad spend can be expensive",
+      "Agents who prefer organic, referral-based, or sphere-of-influence growth models",
+    ],
+    verdict_short:
+      "The most complete real estate lead generation platform for teams with ad budgets — Raiya AI's sub-60-second SMS response is a genuine differentiator — but opaque pricing and mandatory ad spend make it a hard sell for solo agents.",
+    last_reviewed_at: "2026-05-24",
+    last_data_updated_at: "2026-05-24",
+    is_published: true,
+    affiliate_program_status: "none",
+  },
+
   // ── Teachers ──────────────────────────────────────────────────────────────
 
   {

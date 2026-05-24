@@ -292,7 +292,7 @@ export default async function PillarPage({
                       Starting price
                     </th>
                     <th className="px-4 py-3 text-left font-semibold text-text">
-                      HIPAA
+                      {profession === "therapists" ? "HIPAA" : "Free trial"}
                     </th>
                     <th className="px-4 py-3 text-left font-semibold text-text">
                       Review
@@ -345,10 +345,20 @@ export default async function PillarPage({
                             : "Custom"}
                         </td>
                         <td className="px-4 py-3">
-                          {tool.is_hipaa_compliant ? (
-                            <span className="text-success font-medium">✓ Yes</span>
+                          {profession === "therapists" ? (
+                            tool.is_hipaa_compliant ? (
+                              <span className="text-success font-medium">✓ Yes</span>
+                            ) : (
+                              <span className="text-text-subtle">—</span>
+                            )
                           ) : (
-                            <span className="text-text-subtle">—</span>
+                            tool.has_free_trial ? (
+                              <span className="text-success font-medium">✓ {tool.trial_days ? `${tool.trial_days}-day` : "Yes"}</span>
+                            ) : tool.has_free_tier ? (
+                              <span className="text-success font-medium">✓ Free tier</span>
+                            ) : (
+                              <span className="text-text-subtle">—</span>
+                            )
                           )}
                         </td>
                         <td className="px-4 py-3">

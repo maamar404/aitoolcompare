@@ -481,14 +481,13 @@ function KeyFacts({ tool }: { tool: Tool }) {
           : "Yes"
         : "No",
     },
-    {
-      label: "HIPAA compliant",
-      value: tool.is_hipaa_compliant ? "Yes — BAA available" : "No",
-    },
-    ...(tool.is_soc2_compliant !== undefined
+    ...(tool.is_hipaa_compliant || tool.primary_profession_ids.includes("therapists")
+      ? [{ label: "HIPAA compliant", value: tool.is_hipaa_compliant ? "Yes — BAA available" : "No" }]
+      : []),
+    ...(tool.is_soc2_compliant !== undefined && (tool.is_soc2_compliant || tool.primary_profession_ids.includes("therapists"))
       ? [{ label: "SOC 2", value: tool.is_soc2_compliant ? "Type II certified" : "No" }]
       : []),
-    ...(tool.is_ferpa_compliant !== undefined
+    ...(tool.is_ferpa_compliant !== undefined && (tool.is_ferpa_compliant || tool.primary_profession_ids.includes("teachers"))
       ? [{ label: "FERPA compliant", value: tool.is_ferpa_compliant ? "Yes" : "No" }]
       : []),
     {

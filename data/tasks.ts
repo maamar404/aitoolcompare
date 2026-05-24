@@ -84,6 +84,30 @@ export const tasks: Task[] = [
     tool_slugs: [],
     is_published: true,
   },
+  {
+    slug: "lead-follow-up",
+    name: "Lead Follow-Up",
+    description: "Automatically contacting, qualifying, and nurturing new inbound leads via AI SMS, voice, and email — before they go cold.",
+    profession_ids: ["real-estate-agents"],
+    tool_slugs: [],
+    is_published: true,
+  },
+  {
+    slug: "seller-prospecting",
+    name: "Seller Prospecting",
+    description: "Identifying homeowners likely to sell using predictive AI — from geographic farming to sphere-of-influence scoring.",
+    profession_ids: ["real-estate-agents"],
+    tool_slugs: [],
+    is_published: true,
+  },
+  {
+    slug: "crm-pipeline",
+    name: "CRM & Pipeline",
+    description: "Managing leads, contacts, and deal stages in a CRM built for real estate — with AI-assisted follow-up and team accountability.",
+    profession_ids: ["real-estate-agents"],
+    tool_slugs: [],
+    is_published: true,
+  },
 
   // ── Teachers ─────────────────────────────────────────────────
   {

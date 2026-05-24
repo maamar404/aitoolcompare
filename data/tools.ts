@@ -2325,6 +2325,120 @@ Revaluate serves both real estate agents and mortgage loan officers. It integrat
     affiliate_program_status: "none",
   },
 
+  {
+    slug: "offrs",
+    name: "Offrs",
+    tagline: "Predictive AI that identifies which homeowners in your territory will list next.",
+    description_short:
+      "Offrs is a predictive seller lead generation platform that scores every homeowner in a chosen zip code by likelihood to sell within 12 months — with exclusive territory options, FSBO leads, and an optional ISA pre-qualification service.",
+    description_long: `Offrs was founded in 2013 and is headquartered in Sarasota, Florida. Its core product is a predictive analytics model that analyses 250+ homeowner data points — ownership duration, equity position, life events, neighbourhood turnover rates, financial signals, and more — to score and rank every homeowner in an agent's chosen zip code by likelihood of listing within the next 12 months.
+
+Agents can purchase exclusive access to a zip code, meaning Offrs will not sell the same predictive leads to a competing agent in that territory. Non-exclusive access is also available at a lower price point. In addition to predictive seller leads, the platform surfaces For Sale By Owner (FSBO) leads, expired listings, and buyer leads from digital marketing campaigns. An optional ISA (Inside Sales Agent) service pre-qualifies leads by phone before handing them to the agent.
+
+Pricing is not publicly listed and requires a sales conversation. Third-party sources report non-exclusive zip codes at approximately $300/month and exclusive zip codes at approximately $600/month, with a 6-month minimum commitment. CRM integrations are not publicly documented — confirm compatibility with your CRM directly before committing.`,
+    logo_url: "/images/tools/offrs/logo.png",
+    symbol_url: "/images/tools/offrs/symbol/symbol.png",
+    website_url: "https://www.offrs.com",
+    affiliate_slug: undefined,
+    category_ids: ["lead-generation"],
+    primary_profession_ids: ["real-estate-agents"],
+    task_ids: ["market-analysis", "client-emails"],
+    is_hipaa_compliant: false,
+    hipaa_baa_available: false,
+    is_soc2_compliant: false,
+    trains_on_user_data: false,
+    has_free_tier: false,
+    has_free_trial: false,
+    starting_price_usd: null,
+    pricing_model: "custom",
+    pricing_tiers: [
+      {
+        name: "Non-Exclusive Territory",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — reported ~$200–$300/mo per zip code",
+        features: [
+          "Predictive seller lead scoring for a chosen zip code",
+          "250+ homeowner data points analysed per property",
+          "Daily lead delivery ranked by sell-likelihood score",
+          "FSBO leads included",
+          "Expired listing leads included",
+          "Facebook and Google ad campaigns with landing pages",
+          "Territory shared with other agents",
+          "6-month minimum commitment",
+        ],
+      },
+      {
+        name: "Exclusive Territory",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — reported ~$600/mo per zip code",
+        features: [
+          "Everything in Non-Exclusive",
+          "Exclusive rights to the zip code — Offrs will not sell the same leads to competing agents",
+        ],
+        is_recommended: true,
+      },
+      {
+        name: "ISA Add-On",
+        monthly_usd: null,
+        per_unit_label: "custom pricing — contact sales",
+        features: [
+          "Human ISA team pre-qualifies leads by phone",
+          "Warm hand-off to agent after qualification",
+          "Reduces agent cold-call burden",
+        ],
+      },
+    ],
+    key_features: [
+      "Predictive seller scoring: 250+ homeowner data points ranked by likelihood to list within 12 months",
+      "Territory exclusivity: purchase exclusive zip code rights so competitors don't receive the same leads",
+      "FSBO leads: homeowners attempting to sell without an agent surfaced for direct outreach",
+      "Expired listing leads: off-market properties that didn't sell — warm outreach opportunity",
+      "Facebook and Google ad campaigns with pre-built landing pages for the target territory",
+      "Optional ISA pre-qualification service: human team contacts leads before handing to agent",
+      "Smart alerts when a homeowner's sell-likelihood score changes significantly",
+    ],
+    integrations: [
+      { name: "CRM integrations", type: "api", notes: "Specific CRM compatibility not publicly documented — confirm with Offrs sales before committing" },
+    ],
+    founded_year: 2013,
+    hq_location: "Sarasota, FL",
+    ratings: {
+      ease_of_use: 3.6,
+      feature_depth: 3.9,
+      value_for_money: 3.3,
+      compliance_security: 3.0,
+      support_reliability: 3.0,
+    },
+    rating: computeRating({ ease_of_use: 3.6, feature_depth: 3.9, value_for_money: 3.3, compliance_security: 3.0, support_reliability: 3.0 }),
+    pros: [
+      "Territory exclusivity means the same predictive leads are not sold to competing agents in your zip code",
+      "FSBO and expired listing leads bundled in alongside predictive scoring — multiple seller lead streams in one platform",
+      "ISA pre-qualification service reduces cold-call burden for agents who don't want to work raw leads",
+      "Built-in Facebook and Google ad campaigns with pre-built landing pages targeting the territory",
+    ],
+    cons: [
+      "6-month minimum commitment at $300–$600/month with no free trial — significant upfront financial risk",
+      "CRM integrations not publicly documented — compatibility must be confirmed before committing",
+      "Customer support rated poorly — business hours only, no weekend coverage",
+      "Lead conversion rates for predictive leads industry-wide run 1–5%, requiring consistent long-term follow-up discipline",
+    ],
+    best_for: [
+      "Listing-focused agents building a seller pipeline in a specific geographic territory",
+      "Agents in higher-turnover markets where predictive scoring has stronger signal",
+      "Agents willing to commit to 6+ months of consistent follow-up to convert predictive leads",
+    ],
+    not_for: [
+      "Buyer's agents — the platform is entirely seller and listing-side focused",
+      "Agents wanting month-to-month flexibility or a free trial before committing",
+    ],
+    verdict_short:
+      "A focused predictive seller lead tool with genuine territory exclusivity — but the 6-month commitment, opaque pricing, undocumented CRM integrations, and below-average customer support make it a high-friction investment that rewards disciplined, listing-focused agents in active markets.",
+    last_reviewed_at: "2026-05-24",
+    last_data_updated_at: "2026-05-24",
+    is_published: true,
+    affiliate_program_status: "none",
+  },
+
   // ── Teachers ──────────────────────────────────────────────────────────────
 
   {

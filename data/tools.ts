@@ -1677,7 +1677,7 @@ Pricing starts at $69/user/month on the Grow plan (with calling billed separatel
     symbol_url: "/images/tools/follow-up-boss/symbol/symbol.png",
     website_url: "https://www.followupboss.com",
     affiliate_slug: undefined,
-    category_ids: ["crm", "ai-assistant"],
+    category_ids: ["crm"],
     primary_profession_ids: ["real-estate-agents"],
     task_ids: ["client-emails", "market-analysis", "meeting-summaries"],
     founded_year: 2011,

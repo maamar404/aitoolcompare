@@ -31,6 +31,16 @@ export const categories: Category[] = [
     name: "Productivity",
     description: "General-purpose AI assistants and automation tools that speed up everyday professional workflows.",
   },
+  {
+    slug: "crm",
+    name: "CRM",
+    description: "Customer relationship management platforms that centralise leads, contacts, and follow-up workflows.",
+  },
+  {
+    slug: "lead-generation",
+    name: "Lead Generation",
+    description: "AI-powered tools that identify, score, and deliver prospective buyer or seller leads.",
+  },
 ];
 
 export function getCategoryBySlug(slug: string): Category | undefined {

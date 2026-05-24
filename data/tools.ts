@@ -2439,6 +2439,109 @@ Pricing is not publicly listed and requires a sales conversation. Third-party so
     affiliate_program_status: "none",
   },
 
+  {
+    slug: "catalyze-ai",
+    name: "Catalyze AI",
+    tagline: "Exclusive inherited property leads scored by AI for listing-focused agents.",
+    description_short:
+      "Catalyze AI delivers AI-scored, exclusive inherited property leads within a 50-mile radius — a niche motivated-seller category with low competition, contact data included, and a claimed 40% sell-within-12-months prediction rate.",
+    description_long: `Catalyze AI is a predictive seller lead platform built around a specific, underserved category: inherited properties. When a homeowner dies and a property passes to heirs, those heirs are highly motivated sellers who haven't yet engaged a real estate agent. Catalyze AI's model identifies these properties at the inheritance event, layers 400 million data points to score likelihood of sale within 12 months, and delivers a monthly bundle of the highest-scoring leads within a 50-mile radius of the agent's zip code.
+
+Each lead includes mobile phone numbers (DNC-checked), verified email addresses, and the property address — no separate skip-tracing cost. Leads are marked exclusive, meaning Catalyze AI claims not to sell the same leads to competing agents. The platform separates into two tiers by property value: under $1M and over $1M, allowing agents to target the market segment that matches their specialisation.
+
+Pricing is structured by lead bundle: 30 leads per month at $180/month (under $1M properties) or $240/month (over $1M). No CRM integrations are available — leads are exported from the dashboard and imported manually. No free trial is offered. The platform has no long-term contract and can be cancelled at any time.`,
+    logo_url: "/images/tools/catalyze-ai/logo.png",
+    symbol_url: "/images/tools/catalyze-ai/symbol/symbol.png",
+    website_url: "https://www.catalyzeai.com",
+    affiliate_slug: undefined,
+    category_ids: ["lead-generation"],
+    primary_profession_ids: ["real-estate-agents"],
+    task_ids: ["market-analysis", "client-emails"],
+    is_hipaa_compliant: false,
+    hipaa_baa_available: false,
+    is_soc2_compliant: false,
+    trains_on_user_data: false,
+    has_free_tier: false,
+    has_free_trial: false,
+    starting_price_usd: 180,
+    pricing_model: "tiered",
+    pricing_tiers: [
+      {
+        name: "Under $1M Properties",
+        monthly_usd: 180,
+        per_unit_label: "per month (30 leads)",
+        features: [
+          "30 AI-scored inherited property leads per month",
+          "Leads within 50-mile radius of your zip code",
+          "Exclusive — not sold to competing agents",
+          "Mobile phone numbers (DNC-checked)",
+          "Verified email addresses",
+          "Property address included",
+          "Monthly lead refresh on the 1st of each month",
+          "Web dashboard for lead management and export",
+          "No long-term contract — cancel anytime",
+        ],
+      },
+      {
+        name: "Over $1M Properties",
+        monthly_usd: 240,
+        per_unit_label: "per month (30 leads)",
+        features: [
+          "Everything in Under $1M",
+          "Leads filtered to properties valued over $1M",
+          "Targets luxury and estate market segment",
+        ],
+        is_recommended: false,
+      },
+    ],
+    key_features: [
+      "Inherited property focus: targets heirs of recently transferred properties — motivated sellers before they engage any agent",
+      "40% predicted sell rate: claimed 4 out of 10 leads transact within 12 months — described as industry-high precision",
+      "Contact data included: DNC-checked mobile numbers and verified emails with every lead — no skip tracing needed",
+      "Exclusive leads: not resold to competing agents within the territory (per site claim)",
+      "Two property value tiers: separate lead pools for under $1M and over $1M properties",
+      "Event-driven model: inheritance transfer triggers scoring, layering 400 million data points for likelihood-to-sell ranking",
+      "No long-term contract: monthly billing, cancel anytime",
+    ],
+    integrations: [],
+    hq_location: "Sarasota, FL",
+    ratings: {
+      ease_of_use: 4.0,
+      feature_depth: 3.5,
+      value_for_money: 3.8,
+      compliance_security: 3.2,
+      support_reliability: 3.5,
+    },
+    rating: computeRating({ ease_of_use: 4.0, feature_depth: 3.5, value_for_money: 3.8, compliance_security: 3.2, support_reliability: 3.5 }),
+    pros: [
+      "Inherited property is a motivated-seller niche with lower competition than expired or FSBO leads",
+      "Contact data (DNC-checked phone, verified email) included — no separate skip-tracing cost",
+      "No long-term contract — month-to-month billing with cancel anytime reduces commitment risk",
+      "Transparent per-lead pricing makes ROI modelling straightforward before signing up",
+    ],
+    cons: [
+      "No CRM integrations — leads must be manually exported and imported into your workflow",
+      "No free trial — lead quality in your specific market must be taken on faith before the first month",
+      "30 leads per month is a low volume — conversion economics depend entirely on follow-up discipline",
+      "40% accuracy claim has no published third-party validation or methodology transparency",
+    ],
+    best_for: [
+      "Listing-focused agents who want a low-competition motivated-seller niche outside the crowded expired and FSBO categories",
+      "Luxury agents targeting the over $1M segment for inherited estate properties",
+      "Agents with a structured follow-up system who can work 30 leads per month consistently",
+    ],
+    not_for: [
+      "Buyer's agents — the platform is entirely seller and listing-side focused",
+      "Agents who need CRM-native lead delivery or automated workflow integration",
+    ],
+    verdict_short:
+      "A focused inherited property lead platform with transparent pricing, no contract, and contact data included — the niche motivation of heirs-as-sellers is real, but 30 leads per month, no CRM integrations, and an unverified accuracy claim require a structured follow-up system to make the economics work.",
+    last_reviewed_at: "2026-05-24",
+    last_data_updated_at: "2026-05-24",
+    is_published: true,
+    affiliate_program_status: "none",
+  },
+
   // ── Teachers ──────────────────────────────────────────────────────────────
 
   {

@@ -1662,6 +1662,136 @@ There is no free trial or free tier. Pricing is transparent and published, which
     affiliate_program_status: "pending",
   },
 
+  {
+    slug: "follow-up-boss",
+    name: "Follow Up Boss",
+    tagline: "The real estate CRM trusted by 100,000+ agents — now with built-in AI for smarter follow-up.",
+    description_short:
+      "Follow Up Boss is a real estate CRM used by 100,000+ agents that aggregates leads from 250+ sources, and includes built-in AI features — Smart Messages, Smart Summaries, and suggested tasks — at no extra charge on all plans.",
+    description_long: `Follow Up Boss is a real estate CRM founded in 2011, acquired by Zillow Group in December 2023 for up to $500 million, and used by 100,000+ agents including 41 of the top 50 US real estate teams. Its core function is lead aggregation — pulling leads from 250+ sources (Zillow, Realtor.com, Facebook Leads, and 246 others) into a single inbox with full history tracking, lead routing, and action plan automation.
+
+Built-in AI features are included on all plans at no additional charge: Smart Messages drafts personalized emails and texts based on a lead's full history, calls, and activity; Smart Summaries recaps call and communication threads; and AI-suggested tasks surface the next best action for each contact. A separate FUB Phone add-on ($39/user/month on Grow) enables call recording, AI call summaries, and transcription. The platform also has an open API that supports third-party AI tools including Ace AI and Mod AI.
+
+Pricing starts at $69/user/month on the Grow plan (with calling billed separately). The Pro plan at $499/month covers 10 users and includes unlimited calling and texting. The Platform plan at $1,000/month supports 30 users. A 14-day free trial is available with no credit card required. No SOC 2 or HIPAA certifications are published — Follow Up Boss is a real estate CRM, not a regulated-data platform.`,
+    logo_url: "/images/tools/follow-up-boss/logo.svg",
+    symbol_url: "/images/tools/follow-up-boss/symbol/symbol.png",
+    website_url: "https://www.followupboss.com",
+    affiliate_slug: undefined,
+    category_ids: ["crm", "ai-assistant"],
+    primary_profession_ids: ["real-estate-agents"],
+    task_ids: ["client-emails", "market-analysis", "meeting-summaries"],
+    founded_year: 2011,
+    hq_location: "USA (acquired by Zillow Group, 2023)",
+    is_hipaa_compliant: false,
+    hipaa_baa_available: false,
+    is_soc2_compliant: undefined,
+    trains_on_user_data: false,
+    has_free_tier: false,
+    has_free_trial: true,
+    trial_days: 14,
+    starting_price_usd: 69,
+    pricing_model: "per-user",
+    pricing_tiers: [
+      {
+        name: "Grow",
+        monthly_usd: 69,
+        annual_usd: 58,
+        per_unit_label: "per user/month",
+        features: [
+          "Unlimited contacts and lead sources",
+          "250+ integrations",
+          "Smart Messages and Smart Summaries AI",
+          "AI-suggested tasks",
+          "Mobile apps (iOS/Android)",
+          "7-day-a-week support",
+          "FUB Phone calling add-on: $39/user/month",
+        ],
+      },
+      {
+        name: "Pro",
+        monthly_usd: 499,
+        annual_usd: 416,
+        per_unit_label: "per month (up to 10 users)",
+        features: [
+          "All Grow features",
+          "Unlimited calling and texting included",
+          "Team inboxes",
+          "AI call summaries and transcription",
+          "Enhanced team reporting",
+          "$49/month per additional user",
+        ],
+        is_recommended: true,
+      },
+      {
+        name: "Platform",
+        monthly_usd: 1000,
+        annual_usd: 833,
+        per_unit_label: "per month (up to 30 users)",
+        features: [
+          "All Pro features",
+          "Priority support",
+          "Advanced team management",
+          "$20/month per additional user",
+        ],
+      },
+    ],
+    key_features: [
+      "Lead aggregation from 250+ sources into a single inbox with full history tracking",
+      "Smart Messages: AI drafts personalized emails and texts from lead context and history",
+      "Smart Summaries: AI recaps call and communication threads per contact",
+      "AI-suggested tasks surface the next best action for each lead",
+      "FUB Phone add-on: call recording, AI call summaries, and transcription",
+      "Open API supporting third-party AI tools (Ace AI, Mod AI, and others)",
+      "41 of the top 50 US real estate teams use Follow Up Boss",
+    ],
+    integrations: [
+      { name: "Zillow", type: "native" },
+      { name: "Realtor.com", type: "native" },
+      { name: "Facebook Leads", type: "native" },
+      { name: "Google Contacts", type: "native" },
+      { name: "Ylopo", type: "native" },
+      { name: "250+ lead sources", type: "api", notes: "Open API for custom integrations" },
+    ],
+    platforms: ["web", "ios", "android"],
+    user_count: "100,000+",
+    ratings: {
+      ease_of_use: 4.5,
+      feature_depth: 4.3,
+      value_for_money: 3.8,
+      compliance_security: 3.5,
+      support_reliability: 4.4,
+    },
+    rating: computeRating({ ease_of_use: 4.5, feature_depth: 4.3, value_for_money: 3.8, compliance_security: 3.5, support_reliability: 4.4 }),
+    pros: [
+      "Smart Messages and Smart Summaries AI included on all plans at no extra charge",
+      "250+ native lead source integrations — the widest coverage in the real estate CRM category",
+      "Used by 41 of the top 50 US real estate teams — proven at scale",
+      "Open API enables third-party AI tools to plug in directly",
+      "7-day-a-week support, clean UI, and 14-day free trial with no credit card",
+    ],
+    cons: [
+      "Calling features cost extra ($39/user/month) on the Grow plan — real baseline cost is ~$108/user",
+      "No batch texting to contact lists — only individual texts",
+      "Acquired by Zillow in 2023 — some agents have data-sharing concerns",
+      "No SOC 2 or HIPAA certifications published",
+    ],
+    best_for: [
+      "Teams of 2–10 agents managing leads from Zillow, Realtor.com, and multiple sources",
+      "Agents who want AI-assisted follow-up drafting without a separate AI tool subscription",
+      "Brokerages already in the Zillow ecosystem wanting tight integration",
+    ],
+    not_for: [
+      "Solo agents on a tight budget — $108/month effective with calling is expensive for one person",
+      "Agents who need predictive seller lead generation — FUB manages leads, it doesn't generate them",
+    ],
+    verdict_short:
+      "The most widely used real estate CRM at team scale, with practical built-in AI that actually learns from your lead history — but calling costs extra and Zillow's ownership will be a dealbreaker for some.",
+    last_reviewed_at: "2026-05-24",
+    last_data_updated_at: "2026-05-24",
+    is_published: true,
+    affiliate_program_status: "none",
+  },
+
   // ── Teachers ──────────────────────────────────────────────────────────────
 
   {

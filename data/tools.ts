@@ -1916,6 +1916,136 @@ Ylopo integrates natively with Follow Up Boss, Sierra Interactive, Lofty, and Wi
     affiliate_program_status: "none",
   },
 
+  {
+    slug: "structurely",
+    name: "Structurely",
+    tagline: "AI voice and SMS lead qualification that replaces your ISA.",
+    description_short:
+      "Structurely is an AI ISA platform for real estate and mortgage teams — handling inbound and outbound voice calls, two-way SMS, and email nurture with live transfer to human agents when leads qualify.",
+    description_long: `Structurely has been building conversational AI for real estate lead qualification since 2016. Originally a two-way SMS chatbot for real estate teams, it has evolved into a multi-channel AI platform covering voice calls, SMS, and email in a single system. The AI handles inbound and outbound calling with human-sounding voice, qualifies leads through structured conversation trees with dynamic branching, books appointments directly into rep calendars, and performs live transfers to human agents when a lead crosses the intent threshold.
+
+The platform's Agent Builder lets teams deploy unlimited custom AI agents beyond the four pre-built vertical-specific agents included at the Team tier. Multi-agent workflows route leads between specialized agents based on intent signals or lead source. Context memory is maintained across all channels — an SMS conversation, a follow-up email, and a voice call all share the same thread, so the AI never loses context between touchpoints.
+
+Structurely was acquired by CapStone Holdings in January 2026. Pricing is usage-based on top of a base plan: the Team plan starts at $499/month (annual) with action credits billed per SMS, per 10 seconds of voice, or per two emails. A $2,000 one-time onboarding fee applies. The platform serves real estate, mortgage, home services, and other high-volume sales verticals.`,
+    logo_url: "/images/tools/structurely/logo.png",
+    symbol_url: "/images/tools/structurely/symbol/symbol.png",
+    website_url: "https://structurely.com",
+    affiliate_slug: undefined,
+    category_ids: ["lead-generation", "productivity"],
+    primary_profession_ids: ["real-estate-agents"],
+    task_ids: ["client-emails", "market-analysis"],
+    is_hipaa_compliant: false,
+    hipaa_baa_available: false,
+    is_soc2_compliant: false,
+    trains_on_user_data: false,
+    has_free_tier: false,
+    has_free_trial: false,
+    starting_price_usd: 499,
+    pricing_model: "tiered",
+    pricing_tiers: [
+      {
+        name: "Team",
+        monthly_usd: 499,
+        per_unit_label: "per month (annual) + usage credits",
+        features: [
+          "4 pre-built AI agents (real estate, mortgage, home services, and more)",
+          "Unlimited self-built agents via Agent Builder",
+          "AI voice calling (inbound + outbound)",
+          "Two-way SMS automation",
+          "Email drip sequences",
+          "Live phone transfer to human reps",
+          "Appointment scheduling with calendar sync",
+          "Power auto-dialer with local numbers",
+          "Multi-agent workflows and routing",
+          "Action credits at $0.08/credit",
+          "$2,000 one-time onboarding fee",
+        ],
+      },
+      {
+        name: "Company",
+        monthly_usd: 999,
+        per_unit_label: "per month (annual) + usage credits",
+        features: [
+          "Everything in Team",
+          "Custom agent configurations",
+          "Advanced analytics and BI reporting",
+          "Dedicated success manager",
+          "Volume credit discounts",
+          "Multi-team permission controls",
+          "Custom integrations and webhooks",
+          "Action credits at $0.06/credit",
+          "$2,500 one-time onboarding fee",
+        ],
+        is_recommended: true,
+      },
+      {
+        name: "Enterprise",
+        monthly_usd: null,
+        per_unit_label: "custom pricing",
+        features: [
+          "Everything in Company",
+          "Custom SLAs and uptime guarantees",
+          "Dedicated AI model fine-tuning",
+          "Unlimited agent configurations",
+          "Priority engineering support",
+          "Custom compliance and security review",
+        ],
+      },
+    ],
+    key_features: [
+      "AI Voice Agent: human-sounding inbound and outbound calls with live transfer when leads qualify",
+      "Two-way conversational SMS with context memory across the full lead lifecycle",
+      "Multi-channel context: SMS, email, and voice share the same conversation thread",
+      "Agent Builder: create unlimited custom AI agents beyond the pre-built vertical templates",
+      "Live phone transfer — AI hands off to a human agent the moment intent threshold is met",
+      "Power auto-dialer with local numbers and toggle-able AI/human mode per campaign",
+      "Long-term lead nurturing that re-engages dormant leads based on responsiveness patterns",
+    ],
+    integrations: [
+      { name: "Follow Up Boss", type: "native", notes: "Historical integration — verify current status with sales" },
+      { name: "kvCORE", type: "native", notes: "Historical integration — verify current status with sales" },
+      { name: "Sierra Interactive", type: "native", notes: "Historical integration — verify current status with sales" },
+      { name: "Custom CRMs", type: "api", notes: "Company and Enterprise tiers include custom integrations and webhooks" },
+    ],
+    founded_year: 2016,
+    hq_location: "Ames, IA",
+    ratings: {
+      ease_of_use: 3.8,
+      feature_depth: 4.3,
+      value_for_money: 3.4,
+      compliance_security: 3.0,
+      support_reliability: 3.8,
+    },
+    rating: computeRating({ ease_of_use: 3.8, feature_depth: 4.3, value_for_money: 3.4, compliance_security: 3.0, support_reliability: 3.8 }),
+    pros: [
+      "Handles voice, SMS, and email in one platform with shared context — no multi-tool stitching",
+      "Live transfer bridges AI and human handoff cleanly when a lead shows high intent",
+      "10+ years of real estate conversation AI experience baked into pre-built agent logic",
+      "Agent Builder allows unlimited custom agents without developer dependency",
+    ],
+    cons: [
+      "$2,000–$2,500 one-time onboarding fee adds friction for smaller teams evaluating the platform",
+      "Usage-based action credits make total monthly cost unpredictable alongside the base plan fee",
+      "CRM integration list is not publicly documented — compatibility must be confirmed with sales",
+      "Acquired by CapStone Holdings in January 2026 — new executive team, product direction in transition",
+    ],
+    best_for: [
+      "High-volume real estate and mortgage teams with lead pipelines too large to staff with human ISAs",
+      "Teams that need live transfer capability to bridge AI qualification and human close",
+      "Organizations running multi-channel outreach (voice + SMS + email) from a single system",
+    ],
+    not_for: [
+      "Solo agents or small teams with low lead volume — $499/month base plus credits and onboarding fee won't pencil out",
+      "Teams that need a self-serve trial or transparent CRM compatibility before committing",
+    ],
+    verdict_short:
+      "A capable AI ISA platform with genuine voice + SMS + email integration and clean live-transfer handoffs — but high onboarding costs, usage-based billing complexity, and a post-acquisition transition make it best suited to high-volume teams who can absorb the evaluation overhead.",
+    last_reviewed_at: "2026-05-24",
+    last_data_updated_at: "2026-05-24",
+    is_published: true,
+    affiliate_program_status: "none",
+  },
+
   // ── Teachers ──────────────────────────────────────────────────────────────
 
   {

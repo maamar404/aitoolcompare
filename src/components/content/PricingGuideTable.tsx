@@ -34,9 +34,22 @@ const REAL_ESTATE_AGENTS: Config = {
   ],
 };
 
+const TEACHERS: Config = {
+  heading: "Pricing guide by use case and budget",
+  footer: "Tools with student-facing features (SchoolAI, Curipod) may require district EdTech approval. Teacher-facing tools (Diffit, Eduaide.Ai, Twee) can be adopted individually without district review.",
+  rows: [
+    { range: "Free, no budget", recommendation: "Diffit (unlimited differentiation) · MagicSchool free (20+ tools) · SchoolAI free (5 Spaces)", reason: "All three free tiers are genuinely usable, not trial-only" },
+    { range: "Under $10/mo", recommendation: "Eduaide.Ai Pro ($5.99/mo) · Twee Basic ($6.50/mo annually)", reason: "Most resource types per dollar in the category" },
+    { range: "$10–$15/mo", recommendation: "SchoolAI Teacher Pro ($9.99/mo) · MagicSchool Plus ($8.33/mo annual)", reason: "Student-facing AI or full 80+ tool library" },
+    { range: "$15/mo", recommendation: "Diffit Individual ($14.99/mo) if you need Google Docs/Slides export", reason: "Only upgrade Diffit if PDF export isn't enough" },
+    { range: "School/District budget", recommendation: "SchoolAI · Curipod · Brisk Teaching enterprise", reason: "Full LMS integration, SSO, and admin dashboards require institutional plans" },
+  ],
+};
+
 const CONFIGS: Record<string, Config> = {
   therapists: THERAPISTS,
   "real-estate-agents": REAL_ESTATE_AGENTS,
+  teachers: TEACHERS,
 };
 
 type Props = {

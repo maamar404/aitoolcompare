@@ -13,17 +13,17 @@ export function PostCard({ slug, frontmatter, content }: Props) {
   const readStats = readingTime(content);
 
   return (
-    <article className="group flex flex-col border border-border bg-bg-subtle overflow-hidden transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted">
+    <article className="group flex w-full flex-col border border-border bg-bg-subtle overflow-hidden transition-colors duration-150 hover:border-border-strong hover:bg-bg-muted">
       {/* Cover image */}
       {frontmatter.cover_image && (
         <Link href={`/blog/${slug}`} tabIndex={-1} aria-hidden="true">
-          <div className="aspect-video w-full overflow-hidden bg-bg-muted">
+          <div className="relative h-56 w-full overflow-hidden bg-bg-muted">
             <Image
               src={frontmatter.cover_image}
               alt={frontmatter.cover_image_alt ?? frontmatter.title}
-              width={640}
-              height={360}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              fill
+              className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
           </div>
         </Link>

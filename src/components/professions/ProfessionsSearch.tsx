@@ -58,22 +58,22 @@ export function ProfessionsSearch({ professions }: Props) {
 
       {/* Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {filtered.map((prof) => (
             <Link
               key={prof.slug}
               href={`/for/${prof.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-bg transition-colors duration-150 hover:border-border-strong hover:bg-bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="group flex flex-col overflow-hidden border border-border bg-bg transition-colors duration-150 hover:border-border-strong hover:bg-bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               {/* Banner image or placeholder */}
-              <div className="relative h-40 w-full overflow-hidden bg-bg-muted">
+              <div className="relative h-48 w-full overflow-hidden bg-bg-muted">
                 {prof.hero_image_url ? (
                   <Image
                     src={prof.hero_image_url}
                     alt={prof.hero_image_alt ?? `${prof.name_plural} banner`}
                     fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, 50vw"
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center">

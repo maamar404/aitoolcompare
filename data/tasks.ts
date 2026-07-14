@@ -135,6 +135,48 @@ export const tasks: Task[] = [
     is_published: true,
   },
 
+  // ── Developers ───────────────────────────────────────────────
+  {
+    slug: "code-completion",
+    name: "Code Completion",
+    description: "Inline AI suggestions and multi-line autocomplete that predict and write code as you type.",
+    profession_ids: ["developers"],
+    tool_slugs: [],
+    is_published: true,
+  },
+  {
+    slug: "code-review",
+    name: "Code Review",
+    description: "Automated pull-request review that flags bugs, security issues, and style problems before a human reviewer.",
+    profession_ids: ["developers"],
+    tool_slugs: [],
+    is_published: true,
+  },
+  {
+    slug: "test-generation",
+    name: "Test Generation",
+    description: "Generating unit and integration tests automatically from existing code to raise coverage.",
+    profession_ids: ["developers"],
+    tool_slugs: [],
+    is_published: true,
+  },
+  {
+    slug: "code-documentation",
+    name: "Code Documentation",
+    description: "Generating and maintaining API references, developer docs, and inline documentation that stays in sync with code.",
+    profession_ids: ["developers"],
+    tool_slugs: [],
+    is_published: true,
+  },
+  {
+    slug: "cli-agent",
+    name: "CLI Coding Agent",
+    description: "Terminal-based AI agents that read a codebase, edit files across it, run commands, and commit changes autonomously.",
+    profession_ids: ["developers"],
+    tool_slugs: [],
+    is_published: true,
+  },
+
   // ── Cross-profession ─────────────────────────────────────────
   {
     slug: "meeting-summaries",

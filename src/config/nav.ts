@@ -17,6 +17,7 @@ export type FooterNav = {
 export const professionDropdown: NavDropdown = {
   label: "By profession",
   items: [
+    { label: "Developers", href: "/for/developers" },
     { label: "Real Estate Agents", href: "/for/real-estate-agents" },
     { label: "Teachers", href: "/for/teachers" },
     { label: "Therapists", href: "/for/therapists" },
@@ -26,7 +27,11 @@ export const professionDropdown: NavDropdown = {
 export const taskDropdown: NavDropdown = {
   label: "By task",
   items: [
+    { label: "CLI Coding Agent", href: "/tasks/cli-agent" },
     { label: "Client Emails", href: "/tasks/client-emails" },
+    { label: "Code Completion", href: "/tasks/code-completion" },
+    { label: "Code Documentation", href: "/tasks/code-documentation" },
+    { label: "Code Review", href: "/tasks/code-review" },
     { label: "Grading & Feedback", href: "/tasks/grading-feedback" },
     { label: "Lesson Planning", href: "/tasks/lesson-planning" },
     { label: "Listing Copywriting", href: "/tasks/listing-copywriting" },
@@ -35,6 +40,7 @@ export const taskDropdown: NavDropdown = {
     { label: "Parent Communication", href: "/tasks/parent-communication" },
     { label: "Progress Notes", href: "/tasks/progress-notes" },
     { label: "Session Transcription", href: "/tasks/session-transcription" },
+    { label: "Test Generation", href: "/tasks/test-generation" },
     { label: "Treatment Plans", href: "/tasks/treatment-plans" },
   ],
 };
@@ -47,6 +53,7 @@ export const mainNavLinks: NavItem[] = [
 
 // Legacy flat list — kept for MobileNav compatibility
 export const mainNav: NavItem[] = [
+  { label: "For Developers", href: "/for/developers" },
   { label: "For Therapists", href: "/for/therapists" },
   { label: "For Real Estate Agents", href: "/for/real-estate-agents" },
   { label: "For Teachers", href: "/for/teachers" },
@@ -57,6 +64,7 @@ export const mainNav: NavItem[] = [
 
 export const footerNav: FooterNav = {
   professions: [
+    { label: "AI Tools for Developers", href: "/for/developers" },
     { label: "AI Tools for Therapists", href: "/for/therapists" },
     { label: "AI Tools for Real Estate Agents", href: "/for/real-estate-agents" },
     { label: "AI Tools for Teachers", href: "/for/teachers" },

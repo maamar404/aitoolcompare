@@ -31,6 +31,14 @@ export const launchProfessions: ProfessionConfig[] = [
     description:
       "AI tools for lesson planning, grading assistance, and classroom communication.",
   },
+  {
+    slug: "developers",
+    name: "Developer",
+    namePlural: "Developers",
+    href: "/for/developers",
+    description:
+      "AI tools for code completion, code review, test generation, and agentic coding.",
+  },
 ];
 
 export const professionSlugs = launchProfessions.map((p) => p.slug) as [string, ...string[]];

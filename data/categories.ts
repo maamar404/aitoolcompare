@@ -41,6 +41,31 @@ export const categories: Category[] = [
     name: "Lead Generation",
     description: "AI-powered tools that identify, score, and deliver prospective buyer or seller leads.",
   },
+  {
+    slug: "code-assistant",
+    name: "Code Assistant",
+    description: "AI pair programmers and IDEs that autocomplete, generate, and refactor code as you work.",
+  },
+  {
+    slug: "code-review",
+    name: "Code Review",
+    description: "Tools that automatically review pull requests for bugs, security issues, and code quality.",
+  },
+  {
+    slug: "cli-agent",
+    name: "CLI Coding Agent",
+    description: "Terminal-native AI agents that read a codebase, edit files, run commands, and commit autonomously.",
+  },
+  {
+    slug: "dev-documentation",
+    name: "Developer Documentation",
+    description: "AI-native platforms that generate and maintain API references and developer-facing docs.",
+  },
+  {
+    slug: "ai-terminal",
+    name: "AI Terminal",
+    description: "AI-augmented terminals that generate shell commands from natural language and run agents inline.",
+  },
 ];
 
 export function getCategoryBySlug(slug: string): Category | undefined {

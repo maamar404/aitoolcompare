@@ -37,6 +37,18 @@ export const professions: Profession[] = [
     task_ids: ["lesson-planning", "grading-feedback", "parent-communication", "meeting-summaries"],
     is_published: true,
   },
+  {
+    slug: "developers",
+    name: "Developer",
+    name_plural: "Developers",
+    description:
+      "Software engineers who need AI tools for code completion, code review, test generation, documentation, and agentic coding — without slowing down their workflow or exposing their codebase.",
+    hero_image_url: "/images/professions/developers-hero.webp",
+    hero_image_alt: "Best AI Tools for Developers in 2026",
+    top_tool_slugs: ["cursor-ai", "claude-code", "github-copilot"],
+    task_ids: ["code-completion", "code-review", "test-generation", "code-documentation", "cli-agent"],
+    is_published: true,
+  },
 ];
 
 export function getProfessionBySlug(slug: string): Profession | undefined {

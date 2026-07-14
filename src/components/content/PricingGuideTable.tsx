@@ -46,10 +46,23 @@ const TEACHERS: Config = {
   ],
 };
 
+const DEVELOPERS: Config = {
+  heading: "Pricing guide by budget and use case",
+  footer: "CLI agents like Claude Code bill by subscription or API tokens, so heavy use can shift the math — pair frontier models with prompt caching to control cost. Team and enterprise tiers add SSO and admin controls.",
+  rows: [
+    { range: "Free / open source", recommendation: "Aider (free, pay only for tokens) · GitHub Copilot free tier · Windsurf free tier", reason: "Genuinely usable free options — Aider is free forever, or free locally via Ollama" },
+    { range: "Under $20/mo", recommendation: "GitHub Copilot Pro ($10) · Windsurf Pro ($15)", reason: "Best entry points for completion and agentic AI IDEs" },
+    { range: "$20/mo", recommendation: "Cursor Pro ($20) · Claude Code Pro ($20) · Warp Build ($20)", reason: "The most capable AI IDE, terminal agent, or AI terminal at the standard tier" },
+    { range: "Code review (per seat)", recommendation: "Sourcery Pro ($10/user) · CodeRabbit Pro ($24/user) · Qodo Teams ($30/user)", reason: "Sourcery for Python quality, CodeRabbit for depth, Qodo for review + tests" },
+    { range: "Heavy / team use", recommendation: "Claude Code Max ($100) · Cursor Business ($40/user) · Warp Teams ($18/user)", reason: "Higher limits, admin controls, and no-training data posture for proprietary code" },
+  ],
+};
+
 const CONFIGS: Record<string, Config> = {
   therapists: THERAPISTS,
   "real-estate-agents": REAL_ESTATE_AGENTS,
   teachers: TEACHERS,
+  developers: DEVELOPERS,
 };
 
 type Props = {

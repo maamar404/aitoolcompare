@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SkipToContent } from "@/components/layout/SkipToContent";
 import { DisclosureBanner } from "@/components/layout/DisclosureBanner";
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -55,6 +56,11 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${sourceSerif.variable} h-full antialiased`}
     >
+      <head>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8625561112466095"
+     crossOrigin="anonymous">
+     </script>
+      </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
         <SkipToContent />
         <DisclosureBanner />
